@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ContourBackground from './ContourBackground';
 
 export default function About() {
   const sectionRef = useRef(null);
@@ -25,10 +26,12 @@ export default function About() {
       id="about"
       data-section-id="about"
       ref={sectionRef}
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always grid grid-cols-1 lg:grid-cols-12 border-b md:border-b-0 md:border-r border-[#36332F] overflow-hidden"
+      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always grid grid-cols-1 lg:grid-cols-12 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative isolate overflow-hidden"
     >
+      <ContourBackground index={1} className="absolute inset-0 -z-10" />
+
       {/* Left Half: Dark Charcoal Panel (#1C1B18) matching editorial theme */}
-      <div className="lg:col-span-6 bg-[#1C1B18] text-[#F4F1EA] pt-16 sm:pt-16 md:pt-14 pb-8 sm:pb-10 md:pb-12 px-4 sm:px-6 md:pl-28 md:pr-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#36332F]">
+      <div className="relative isolate overflow-hidden lg:col-span-6 text-[#F4F1EA] pt-16 sm:pt-16 md:pt-14 pb-8 sm:pb-10 md:pb-12 px-4 sm:px-6 md:pl-28 md:pr-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#36332F]">
         {/* Top Eyebrow */}
         <div className="about-el flex items-center justify-between font-mono text-[11px] sm:text-xs text-[#D5CEC4] uppercase tracking-widest pb-3 border-b border-[#36332F] shrink-0">
           <span>02 — ABOUT & APPROACH</span>
@@ -54,7 +57,7 @@ export default function About() {
       </div>
 
       {/* Right Half: Dark Charcoal Panel (#1C1B18) with Giant Watermark Typography */}
-      <div className="lg:col-span-6 bg-[#1C1B18] text-[#F4F1EA] py-10 sm:py-12 md:pt-14 md:pb-12 px-5 sm:px-8 md:px-14 flex flex-col justify-between relative overflow-hidden select-none">
+      <div className="isolate lg:col-span-6 text-[#F4F1EA] py-10 sm:py-12 md:pt-14 md:pb-12 px-5 sm:px-8 md:px-14 flex flex-col justify-between relative overflow-hidden select-none">
         {/* Top Right Eyebrow */}
         <div className="about-el flex justify-between lg:justify-end items-center font-mono text-[11px] sm:text-xs text-[#A29D93] uppercase tracking-widest pb-3 border-b border-[#36332F] shrink-0">
           <span className="lg:hidden text-[#8C8880]">MOTTO</span>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolio';
+import ContourBackground from './ContourBackground';
 
 export default function Contact({ onScrollToTop }) {
   const [copied, setCopied] = useState(false);
@@ -14,8 +15,9 @@ export default function Contact({ onScrollToTop }) {
     <section
       id="contact"
       data-section-id="contact"
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-6 md:pt-16 md:pb-16 px-4 sm:px-6 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden"
+      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-6 md:pt-16 md:pb-16 px-4 sm:px-6 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
     >
+      <ContourBackground index={5} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow (Identical padding & border-b as previous sections) */}
       <div className="flex justify-between items-center pb-3 border-b border-[#36332F] w-full">
         <span className="text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">

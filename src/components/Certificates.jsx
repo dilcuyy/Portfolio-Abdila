@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { portfolioData } from '../data/portfolio';
 import { ExternalLink, X, FileText } from './Icons';
+import ContourBackground from './ContourBackground';
 
 export default function Certificates() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -151,8 +152,9 @@ export default function Certificates() {
     <section
       id="certificates"
       data-section-id="certificates"
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden"
+      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
     >
+      <ContourBackground index={3} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
@@ -235,14 +237,14 @@ export default function Certificates() {
                 key={cert.id}
                 onClick={() => handleCardClick(idx, diff)}
                 style={cardStyle}
-                className={`absolute inset-0 bg-[#23221E] border rounded-none flex flex-col justify-between shadow-[0_16px_36px_rgba(0,0,0,0.7)] transition-all ${
+                className={`absolute inset-0 bg-[#23221E] border rounded-none flex flex-col shadow-[0_16px_36px_rgba(0,0,0,0.7)] transition-all ${
                   isActive
                     ? 'border-[#ECE8E1] cursor-default'
                     : 'border-[#36332F] hover:border-[#8C8880] cursor-pointer'
                 }`}
               >
                 {/* Certificate Image Frame */}
-                <div className="relative aspect-[16/9] bg-[#121210] overflow-hidden border-b border-[#36332F] shrink-0">
+                <div className="relative flex-1 min-h-[92px] bg-[#121210] overflow-hidden border-b border-[#36332F]">
                   <img
                     src={cert.image}
                     alt={cert.title}
@@ -257,7 +259,7 @@ export default function Certificates() {
                 </div>
 
                 {/* Content Section */}
-                <div className="p-2 sm:p-2.5 flex-1 flex flex-col justify-between space-y-1 overflow-hidden">
+                <div className="p-2 sm:p-2.5 shrink-0 flex flex-col justify-between space-y-1">
                   <div className="space-y-0.5">
                     <span className="text-[8px] font-mono text-[#8C8880] uppercase tracking-wider line-clamp-1 block">
                       {cert.category}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolio';
+import ContourBackground from './ContourBackground';
 
 export default function Education() {
   const [activeStep, setActiveStep] = useState(1); // default to university (0-indexed 1)
@@ -82,8 +83,9 @@ export default function Education() {
     <section
       id="academic"
       data-section-id="academic"
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-6 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden"
+      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-6 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
     >
+      <ContourBackground index={2} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-[#D5CEC4] uppercase">

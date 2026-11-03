@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { FileText, ArrowUpRight } from './Icons';
 import { portfolioData } from '../data/portfolio';
+import ContourBackground from './ContourBackground';
 
 export default function Hero({ onOpenResume, onExploreWork }) {
   const containerRef = useRef(null);
@@ -27,8 +28,9 @@ export default function Hero({ onOpenResume, onExploreWork }) {
       id="home"
       data-section-id="home"
       ref={containerRef}
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 sm:pt-20 md:pt-14 pb-8 sm:pb-10 md:pb-10 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative overflow-hidden"
+      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 sm:pt-20 md:pt-14 pb-8 sm:pb-10 md:pb-10 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
+      <ContourBackground index={0} className="absolute inset-0 -z-10" />
       {/* Top Tagline */}
       <div className="hero-el pt-2 flex items-center justify-between sm:justify-end font-mono text-[11px] sm:text-xs text-[#A29D93] shrink-0">
         <span className="sm:hidden uppercase tracking-widest text-[#F4F1EA]">

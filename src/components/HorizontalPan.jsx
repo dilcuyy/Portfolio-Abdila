@@ -16,6 +16,10 @@ export default function HorizontalPan({
   const currentSectionRef = useRef('home');
   const pendingTargetScrollRef = useRef(null);
   const pendingTimerRef = useRef(null);
+  // Pause flag is read through a ref so toggling it never tears down the
+  // ScrollTrigger (which would revert the pin and reset the scroll to 0).
+  const pausedRef = useRef(isPaused);
+  pausedRef.current = isPaused;
 
   const getSectionOffsets = useCallback(() => {
     if (!trackRef.current) return [];
@@ -216,7 +220,7 @@ export default function HorizontalPan({
 
     // KEYBOARD SHORTCUTS: Enter / Arrow keys to navigate sections
     const handleKeyDown = (e) => {
-      if (isPaused) return;
+      if (pausedRef.current) return;
       const target = e.target;
       if (
         target.isContentEditable ||
@@ -241,7 +245,7 @@ export default function HorizontalPan({
 
     // HORIZONTAL WHEEL / TRACKPAD: Pan horizontally with mouse wheel or trackpad
     const handleWheel = (e) => {
-      if (isPaused) return;
+      if (pausedRef.current) return;
       if (window.innerWidth < 768) return;
 
       e.preventDefault();
@@ -259,7 +263,7 @@ export default function HorizontalPan({
     let didMoveSignificantly = false;
 
     const handlePointerDown = (e) => {
-      if (isPaused) return;
+      if (pausedRef.current) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target.closest('[data-no-pan]')) return;
 
@@ -351,7 +355,7 @@ export default function HorizontalPan({
       window.removeEventListener('pointercancel', handlePointerCancel);
       mm.revert();
     };
-  }, [onActiveSectionChange, frameOverlayRef, isPaused, goToNext, goToPrev]);
+  }, [onActiveSectionChange, frameOverlayRef, goToNext, goToPrev]);
 
   useEffect(() => {
     if (registerScrollTo) {

@@ -16,6 +16,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isProjectFocused, setIsProjectFocused] = useState(false);
 
   const frameOverlayRef = useRef(null);
   const scrollToSectionRef = useRef(null);
@@ -69,7 +70,7 @@ export default function App() {
           onActiveSectionChange={setActiveSection}
           frameOverlayRef={frameOverlayRef}
           registerScrollTo={handleRegisterScrollTo}
-          isPaused={isMenuOpen || isResumeOpen}
+          isPaused={isMenuOpen || isResumeOpen || isProjectFocused}
         >
           <Hero
             onOpenResume={() => setIsResumeOpen(true)}
@@ -78,7 +79,7 @@ export default function App() {
           <About />
           <Education />
           <Certificates />
-          <Gallery />
+          <Gallery onFocusChange={setIsProjectFocused} />
           <Contact onScrollToTop={() => handleSelectSection('home')} />
         </HorizontalPan>
 
