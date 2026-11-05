@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { FileText, ArrowUpRight } from './Icons';
 import { portfolioData } from '../data/portfolio';
 import ContourBackground from './ContourBackground';
@@ -8,7 +9,7 @@ export default function Hero({ onOpenResume, onExploreWork }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       return;
     }
 

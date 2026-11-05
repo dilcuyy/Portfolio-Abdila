@@ -88,7 +88,14 @@ body::-webkit-scrollbar,
   border-color: #D5CEC4;
 }
 
-/* Reduced motion preference */
+/* Reduced motion preference — SENGAJA DINONAKTIFKAN
+   Portfolio ini memaksa animasi tetap jalan walau user mematikan animasi di
+   OS-nya. Blok `@media (prefers-reduced-motion: reduce)` yang dulu memaksa
+   semua animation/transition jadi 0.01ms sudah dihapus.
+
+   Kalau suatu saat mau menghormati setting user lagi: set FORCE_MOTION = false
+   di src/lib/motion.js lalu aktifkan kembali blok di bawah ini.
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -97,5 +104,6 @@ body::-webkit-scrollbar,
     scroll-behavior: auto !important;
   }
 }
+*/
 
 

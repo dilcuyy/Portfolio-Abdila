@@ -10,10 +10,9 @@ export default function CustomCursor() {
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
-    if (
-      window.matchMedia('(pointer: coarse)').matches ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
+    // Catatan: sengaja TIDAK mengecek `prefers-reduced-motion` lagi,
+    // cursor animasi tetap aktif walau OS user mematikan animasi.
+    if (window.matchMedia('(pointer: coarse)').matches) {
       setIsTouchDevice(true);
       return;
     }

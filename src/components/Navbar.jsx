@@ -53,7 +53,7 @@ export default function Navbar({ activeSection }) {
       const offsetPosition = elementPosition + window.pageYOffset - topOffset;
       window.scrollTo({
         top: offsetPosition,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        behavior: 'smooth',
       });
     }
   };

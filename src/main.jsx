@@ -2,6 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
+import { installForceMotion } from './lib/motion';
+
+// Paksa animasi aktif walau OS/device user mematikan animasi
+installForceMotion();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

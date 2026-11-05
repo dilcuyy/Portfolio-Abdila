@@ -1,12 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import ContourBackground from './ContourBackground';
 
 export default function About() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       return;
     }
 

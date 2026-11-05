@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useCallback } from 'react';
 import gsap from 'gsap';
+import { prefersReducedMotion } from '../lib/motion';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -112,7 +113,7 @@ export default function HorizontalPan({
   useEffect(() => {
     if (!wrapRef.current || !trackRef.current) return;
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = prefersReducedMotion();
     if (reduce) return;
 
     const mm = gsap.matchMedia();
