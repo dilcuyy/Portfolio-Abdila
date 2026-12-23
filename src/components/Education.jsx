@@ -1,86 +1,62 @@
 import React, { useState } from 'react';
 
 export default function Education() {
-  const [activeStep, setActiveStep] = useState(1); // default to university (0-indexed 1)
+  const [activeStep, setActiveStep] = useState(1); // default ke universitas
 
+  // Data disamakan dengan CV: hanya 2 jenjang pendidikan (SMA & Universitas)
   const journeySteps = [
     {
       id: 'step-01',
       stepNum: 1,
-      short: 'SMAN 8 BEKASI',
+      tabLabel: 'SMA',
+      short: 'SMAN 8 KOTA BEKASI',
       shortRole: 'HIGH SCHOOL',
       badge: 'SECONDARY EDUCATION',
-      title: 'SMAN 8 Kota Bekasi',
-      role: 'High School Diploma (MIPA)',
-      period: '2019 — 2022',
+      title: 'SMA Negeri 8 Kota Bekasi',
+      role: 'Senior High School, Science',
+      period: 'FEB 2020 — FEB 2022',
       location: 'Bekasi, Jawa Barat',
       status: 'GRADUATED',
-      desc: 'Foundational scientific background with deep curiosity in logic, mathematics, algorithmic reasoning, and computer systems.',
       stats: [
-        { label: 'MAJOR', value: 'MIPA (Science)' },
-        { label: 'GRADUATION', value: 'Class of 2022' },
-        { label: 'LOCATION', value: 'Bekasi Selatan' },
-        { label: 'STATUS', value: 'Alumni' },
+        { label: 'MAJOR', value: 'Science' },
+        { label: 'PERIOD', value: 'Feb 2020 — Feb 2022' },
+        { label: 'LOCATION', value: 'Bekasi, Jawa Barat' },
+        { label: 'STATUS', value: 'Graduated' },
       ],
-      highlights: [
-        'Logic, mathematics & science fundamentals',
-        'Early computing exploration & basic coding',
-        'Academic discipline & analytical reasoning',
-      ],
+      highlights: [],
     },
     {
       id: 'step-02',
       stepNum: 2,
+      tabLabel: 'UNIV',
       short: 'UNIV. BANI SALEH',
       shortRole: 'UNDERGRADUATE',
       badge: 'HIGHER ACADEMIA',
       title: 'Universitas Bani Saleh',
-      role: 'Sarjana Sistem Informasi (S.Kom)',
-      period: '2023 — 2027 (EST.)',
+      role: 'Bachelor of Information Systems',
+      period: 'MAR 2023 — SEP 2027 (EXPECTED)',
       location: 'Bekasi, Jawa Barat',
-      status: 'ACTIVE • SEMESTER 6',
-      desc: 'Advancing core computer science competence: enterprise database design, full-stack systems engineering, and information architecture.',
+      status: 'ACTIVE STUDENT',
       stats: [
-        { label: 'CUMULATIVE GPA', value: '3.62 / 4.00', highlight: true },
-        { label: 'TOTAL SKS', value: '110 Credits' },
-        { label: 'FACULTY', value: 'Sistem Informasi' },
-        { label: 'DEGREE', value: 'S.Kom Candidate' },
+        { label: 'DEGREE', value: 'Bachelor of Information Systems', highlight: true },
+        { label: 'PERIOD', value: 'Mar 2023 — Sep 2027 (Expected)' },
+        { label: 'LOCATION', value: 'Bekasi, Jawa Barat' },
+        { label: 'STATUS', value: 'Active Student' },
       ],
       highlights: [
-        'Relational Database Modeling (MySQL, Schema Design)',
-        'Enterprise Web & Mobile Architecture (PHP, JS, React)',
-        'System Analysis & UI/UX Prototyping',
-      ],
-    },
-    {
-      id: 'step-03',
-      stepNum: 3,
-      short: 'FMM HEAD OFFICE',
-      shortRole: 'INTERNSHIP',
-      badge: 'INTERNSHIP PRACTICE',
-      title: 'FMM Head Office Bekasi',
-      role: 'IT Division Intern',
-      period: '2024 — PRESENT',
-      location: 'Bekasi, Jawa Barat',
-      status: 'INTERN (MAGANG)',
-      desc: 'Hands-on enterprise IT division internship: infrastructure maintenance, database support, internal digital systems, and network troubleshooting.',
-      stats: [
-        { label: 'DIVISION', value: 'Information Tech', highlight: true },
-        { label: 'OFFICE', value: 'Head Office Bekasi' },
-        { label: 'EMPLOYMENT', value: 'Intern (Magang)' },
-        { label: 'SCOPE', value: 'Infra & Support' },
-      ],
-      highlights: [
-        'Internal IT Infrastructure & Hardware Support',
-        'Network Operations & Real-world Troubleshooting',
-        'Corporate Database & Application Workflow Assistance',
+        'Cisco Networking Academy – IT Essentials (Course Completion Certificate)',
+        'Public lecture: Modern Web and Mobile Information Systems for Industry Needs',
+        'Public lecture: Digital Competency Challenge and Thriving in the Digital Era',
+        'Career Preparation Seminar: CV and Interview Strategies',
+        'Digital Literacy Seminar – SMK Bina Prestasi',
       ],
     },
   ];
 
   const current = journeySteps[activeStep];
-  // Rail span: dari pusat node pertama (16.67%) ke pusat node terakhir (83.33%)
-  const progress = (activeStep / (journeySteps.length - 1)) * 66.6667;
+  const stepCount = journeySteps.length;
+  const edgeOffset = 100 / (stepCount * 2); // 25% untuk 2 waypoint
+  const progress = stepCount > 1 ? (activeStep / (stepCount - 1)) * (100 - edgeOffset * 2) : 0;
 
   return (
     <section
@@ -91,10 +67,10 @@ export default function Education() {
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
-          03 — EDUCATION & CAREER ROADMAP
+          03 — EDUCATION
         </span>
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#8C8880] uppercase hidden sm:inline">
-          SMAN 8 BEKASI • UNIV BANI SALEH • FMM HEAD OFFICE
+          SMAN 8 KOTA BEKASI • UNIV. BANI SALEH
         </span>
       </div>
 
@@ -105,7 +81,7 @@ export default function Education() {
             EDUCATION
           </h2>
           <span className="font-serif-display text-base sm:text-lg md:text-xl text-[#8C8880]">
-            (3 WAYPOINTS)
+            ({stepCount} WAYPOINTS)
           </span>
         </div>
 
@@ -126,7 +102,7 @@ export default function Education() {
                     : 'border-[#36332F] bg-[#23221E] text-[#8C8880] hover:text-[#ECE8E1] hover:border-[#8C8880]'
                 }`}
               >
-                0{step.stepNum} {step.stepNum === 1 ? 'SMA' : step.stepNum === 2 ? 'UNIV' : 'INTERN'}
+                0{step.stepNum} {step.tabLabel}
               </button>
             ))}
           </div>
@@ -142,28 +118,31 @@ export default function Education() {
         <div className="md:col-span-6 lg:col-span-7 flex flex-col justify-between min-h-[220px] py-1">
           {/* Stage Metadata */}
           <div className="w-full flex items-center justify-between font-mono text-[9px] uppercase tracking-wider pb-1.5 border-b border-[#36332F]/60 shrink-0">
-            <span className="text-[#8C8880]">WAYPOINT 0{current.stepNum} / 03</span>
+            <span className="text-[#8C8880]">WAYPOINT 0{current.stepNum} / 0{stepCount}</span>
             <span className="flex items-center space-x-1.5 text-[#ECE8E1] truncate max-w-[180px] sm:max-w-none">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ECE8E1]" />
               <span>{current.title}</span>
             </span>
           </div>
 
-          {/* Straight Rail with 3 Waypoints */}
+          {/* Straight Rail with Waypoints */}
           <div className="relative w-full flex-1 flex items-center py-6 sm:py-8">
             <div className="relative w-full">
-              {/* Base rail: lurus dari pusat node 1 ke pusat node 3 */}
+              {/* Base rail: lurus dari pusat node pertama ke pusat node terakhir */}
               <div
                 className="absolute top-3.5 h-px bg-[#36332F]"
-                style={{ left: '16.6667%', right: '16.6667%' }}
+                style={{ left: `${edgeOffset}%`, right: `${edgeOffset}%` }}
               />
               {/* Progress rail: terisi lurus sesuai waypoint aktif */}
               <div
                 className="absolute top-3.5 h-px bg-[#ECE8E1] transition-all duration-500 ease-out"
-                style={{ left: '16.6667%', width: `${progress}%` }}
+                style={{ left: `${edgeOffset}%`, width: `${progress}%` }}
               />
 
-              <ol className="relative grid grid-cols-3 w-full">
+              <ol
+                className="relative grid w-full"
+                style={{ gridTemplateColumns: `repeat(${stepCount}, minmax(0, 1fr))` }}
+              >
                 {journeySteps.map((step, idx) => {
                   const isActive = activeStep === idx;
                   return (
@@ -245,6 +224,28 @@ export default function Education() {
             </div>
           </div>
 
+          {/* Highlights / Activities (sesuai CV) */}
+          {current.highlights.length > 0 && (
+            <div className="pt-2 border-t border-[#36332F]/60">
+              <span className="font-mono text-[8px] uppercase tracking-widest text-[#8C8880]">
+                ACTIVITIES &amp; CERTIFICATIONS
+              </span>
+              <ul className="mt-1.5 space-y-1">
+                {current.highlights.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex gap-2 font-mono text-[9px] sm:text-[10px] text-[#D5CEC4] leading-snug"
+                  >
+                    <span className="text-[#8C8880] shrink-0">
+                      {(i + 1).toString().padStart(2, '0')}
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Data ringkas: 2 kolom teks polos, tanpa box */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-2 border-t border-[#36332F]/60">
             {current.stats.map((st, sIdx) => (
@@ -267,7 +268,7 @@ export default function Education() {
 
       {/* Footer Bar */}
       <div className="pt-1.5 border-t border-[#36332F] flex flex-wrap gap-2 justify-between items-center text-[9px] sm:text-[10px] font-mono text-[#8C8880] uppercase tracking-wider w-full shrink-0">
-        <span>3-STAGE ROADMAP: SMAN 8 BEKASI (2019-2022) → UNIV. BANI SALEH (2023-2027) → FMM HEAD OFFICE INTERN (2024-PRES.)</span>
+        <span>2-STAGE EDUCATION: SMAN 8 KOTA BEKASI (FEB 2020 – FEB 2022) → UNIV. BANI SALEH (MAR 2023 – SEP 2027)</span>
         <span>ABDILA ASY SYAFIQ</span>
       </div>
     </section>
