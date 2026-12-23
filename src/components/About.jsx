@@ -27,7 +27,7 @@ export default function About() {
       id="about"
       data-section-id="about"
       ref={sectionRef}
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always grid grid-cols-1 lg:grid-cols-12 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative isolate overflow-hidden"
+      className="w-full min-h-[100dvh] grid grid-cols-1 lg:grid-cols-12 border-b border-[#36332F] bg-[#1C1B18] relative isolate overflow-hidden"
     >
       <ContourBackground index={1} className="absolute inset-0 -z-10" />
 

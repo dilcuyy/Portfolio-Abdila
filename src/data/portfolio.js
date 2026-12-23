@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset';
+
 export const portfolioData = {
   personal: {
     name: "ABDILA ASY SYAFIQ",
@@ -34,7 +36,7 @@ export const portfolioData = {
       "Data Analysis",
       "System Analysis & Design"
     ],
-    image: "/images/education-photo.jpg"
+    image: asset("/images/education-photo.jpg")
   },
 
   skills: {
@@ -54,7 +56,7 @@ export const portfolioData = {
       { id: "05", name: "Figma / UI & UX Prototyping" },
       { id: "06", name: "System Analysis & Relational Database Design" }
     ],
-    image: "/images/skills-photo.jpg"
+    image: asset("/images/skills-photo.jpg")
   },
 
   workExperience: [
@@ -70,8 +72,8 @@ export const portfolioData = {
         "Internal digital database and application support.",
         "Network infrastructure maintenance and end-user technical solutions."
       ],
-      bannerImage: "/images/work-banner.jpg",
-      portraitImage: "/images/work-portrait.jpg"
+      bannerImage: asset("/images/work-banner.jpg"),
+      portraitImage: asset("/images/work-portrait.jpg")
     }
   ],
 
@@ -83,8 +85,8 @@ export const portfolioData = {
       year: "2024",
       category: "KULIAH UMUM & WEB/MOBILE DEV",
       description: "Sertifikat Kuliah Umum mengenai arsitektur sistem informasi modern, pengembangan aplikasi web dan mobile responsif, serta integrasi kebutuhan industri digital.",
-      image: "/images/certificates/cert-1.jpg",
-      pdf: "/certificates/cert-1.pdf",
+      image: asset("/images/certificates/cert-1.jpg"),
+      pdf: asset("/certificates/cert-1.pdf"),
       tags: ["Web Dev", "Mobile Apps", "System Architecture"]
     },
     {
@@ -94,8 +96,8 @@ export const portfolioData = {
       year: "2024",
       category: "KULIAH UMUM & DIGITAL COMPETENCY",
       description: "Sertifikat keikutsertaan Kuliah Umum perihal strategi kompetensi digital, pemberdayaan komunitas IT, dan transformasi ekosistem teknologi masa depan.",
-      image: "/images/certificates/cert-2.jpg",
-      pdf: "/certificates/cert-2.pdf",
+      image: asset("/images/certificates/cert-2.jpg"),
+      pdf: asset("/certificates/cert-2.pdf"),
       tags: ["Digital Competency", "IT Community", "Leadership"]
     },
     {
@@ -105,8 +107,8 @@ export const portfolioData = {
       year: "2024",
       category: "CISCO NETWORKING ACADEMY",
       description: "Official Cisco Networking Academy Course Completion Certificate covering computer hardware, operating systems, networking fundamentals, and security protocols.",
-      image: "/images/certificates/cert-3.jpg",
-      pdf: "/certificates/cert-3.pdf",
+      image: asset("/images/certificates/cert-3.jpg"),
+      pdf: asset("/certificates/cert-3.pdf"),
       tags: ["IT Essentials", "Hardware & OS", "Networking", "Cisco"]
     },
     {
@@ -116,8 +118,8 @@ export const portfolioData = {
       year: "2024",
       category: "SEMINAR KARIR & PROFESSIONAL PREPARATION",
       description: "Sertifikat Seminar Karir mengenai penyusunan CV profesional yang menarik rekruter, strategi personal branding, dan simulasi taktik wawancara kerja.",
-      image: "/images/certificates/cert-4.jpg",
-      pdf: "/certificates/cert-4.pdf",
+      image: asset("/images/certificates/cert-4.jpg"),
+      pdf: asset("/certificates/cert-4.pdf"),
       tags: ["Career Preparation", "CV Building", "Interview Tactics"]
     },
     {
@@ -127,8 +129,8 @@ export const portfolioData = {
       year: "2024",
       category: "SEMINAR LITERASI DIGITAL SEKTOR PENDIDIKAN",
       description: "Sertifikat resmi peserta Seminar Literasi Digital Kementerian Komunikasi dan Informatika RI bertema etika digital, keamanan siber, dan kecakapan teknologi.",
-      image: "/images/certificates/cert-5.jpg",
-      pdf: "/certificates/cert-5.pdf",
+      image: asset("/images/certificates/cert-5.jpg"),
+      pdf: asset("/certificates/cert-5.pdf"),
       tags: ["Literasi Digital", "Kemenkominfo", "Cyber Safety"]
     },
     {
@@ -138,8 +140,8 @@ export const portfolioData = {
       year: "2025",
       category: "MINI BOOTCAMP & DIGITAL MARKETING",
       description: "Sertifikat kelulusan Mini Bootcamp Social Media Marketing Ioda Academy memuat strategi konten kreatif, copy-writing, analitik audiens, dan kampanye digital.",
-      image: "/images/certificates/cert-6.jpg",
-      pdf: "/certificates/cert-6.pdf",
+      image: asset("/images/certificates/cert-6.jpg"),
+      pdf: asset("/certificates/cert-6.pdf"),
       tags: ["Social Media Marketing", "Content Strategy", "Ioda Academy"]
     },
     {
@@ -149,8 +151,8 @@ export const portfolioData = {
       year: "2025",
       category: "WORKSHOP PUBLIC SPEAKING & COMMUNICATION",
       description: "Sertifikat Workshop Public Speaking Ioda Academy memfokuskan artikulasi suara, teknik artikulasi pesan bisnis, dan peningkatan kredibilitas penyampaian presentasi.",
-      image: "/images/certificates/cert-7.jpg",
-      pdf: "/certificates/cert-7.pdf",
+      image: asset("/images/certificates/cert-7.jpg"),
+      pdf: asset("/certificates/cert-7.pdf"),
       tags: ["Public Speaking", "Communication", "Ioda Academy"]
     }
   ],
@@ -163,7 +165,7 @@ export const portfolioData = {
       subtitle: "01 / DASHBOARD & SALES PREDICTION",
       description: "Comprehensive executive dashboard for sales analytics, historic revenue comparison (2022–2026), and automated fresh maggot production prediction algorithms.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Chart.js", "Tailwind CSS"],
-      image: "/images/projects/project-1.jpg"
+      image: asset("/images/projects/project-1.jpg")
     },
     {
       id: "proj-02",
@@ -172,7 +174,7 @@ export const portfolioData = {
       subtitle: "02 / DIGITAL LIBRARY SYSTEM",
       description: "Interactive digital library web platform tailored for elementary students and faculty, featuring categorized book collections, loan management, and search indexing.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Bootstrap", "UI Design"],
-      image: "/images/projects/project-2.jpg"
+      image: asset("/images/projects/project-2.jpg")
     },
     {
       id: "proj-03",
@@ -181,7 +183,7 @@ export const portfolioData = {
       subtitle: "03 / SCHOOL PORTAL & LIBRARY",
       description: "Integrated school portal landing page and digital library for SDIT Titian Ilmu Bekasi, combining institutional profile, academic vision, and book borrowing capabilities.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Tailwind CSS", "Figma"],
-      image: "/images/projects/project-3.jpg"
+      image: asset("/images/projects/project-3.jpg")
     },
     {
       id: "proj-04",
@@ -190,7 +192,7 @@ export const portfolioData = {
       subtitle: "04 / COFFEE SHOP PLATFORM",
       description: "Modern editorial e-commerce platform for ChronoBlend specialty coffee, featuring dynamic menu showcases, online ordering, and admin inventory management.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "JavaScript", "Figma"],
-      image: "/images/projects/project-4.jpg"
+      image: asset("/images/projects/project-4.jpg")
     },
     {
       id: "proj-05",
@@ -199,7 +201,7 @@ export const portfolioData = {
       subtitle: "05 / FLEET MANAGEMENT SYSTEM",
       description: "Fleet booking system and vehicle rental portal in Depok, equipped with keyless daily/monthly rental filtering, fleet availability tracking, and WhatsApp instant booking.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Bootstrap", "JavaScript"],
-      image: "/images/projects/project-5.jpg"
+      image: asset("/images/projects/project-5.jpg")
     }
   ],
 

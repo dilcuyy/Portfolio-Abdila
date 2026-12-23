@@ -4,6 +4,7 @@ import { prefersReducedMotion } from '../lib/motion';
 import { FileText, ArrowUpRight } from './Icons';
 import { portfolioData } from '../data/portfolio';
 import ContourBackground from './ContourBackground';
+import { asset } from '../lib/asset';
 
 export default function Hero({ onOpenResume, onExploreWork }) {
   const containerRef = useRef(null);
@@ -29,7 +30,7 @@ export default function Hero({ onOpenResume, onExploreWork }) {
       id="home"
       data-section-id="home"
       ref={containerRef}
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 sm:pt-20 md:pt-14 pb-8 sm:pb-10 md:pb-10 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 sm:pt-20 md:pt-14 pb-8 sm:pb-10 md:pb-10 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
       <ContourBackground index={0} className="absolute inset-0 -z-10" />
       {/* Top Tagline */}
@@ -76,7 +77,7 @@ export default function Hero({ onOpenResume, onExploreWork }) {
             {/* Right: Portrait Photo flush right, aligned with text below */}
             <div className="relative w-20 sm:w-24 md:w-28 aspect-[3/4] shrink-0 overflow-hidden border border-[#36332F] bg-[#23221E] shadow-xl group">
               <img
-                src="/images/education-photo.jpg"
+                src={asset('/images/education-photo.jpg')}
                 alt="Abdila Asy Syafiq"
                 className="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500 ease-out"
               />

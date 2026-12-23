@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, FileText } from './Icons';
+import { asset } from '../lib/asset';
 
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -38,7 +39,7 @@ export default function ResumeModal({ isOpen, onClose }) {
 
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
             <a
-              href="/resume.pdf"
+              href={asset('/resume.pdf')}
               download="ABDILA ASY SYAFIQ-resume.pdf"
               className="px-3.5 py-1.5 rounded-full bg-[#D8D0BF] text-[#0B0B09] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#F2EEE5] transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ios-press shadow-sm"
             >
@@ -58,14 +59,14 @@ export default function ResumeModal({ isOpen, onClose }) {
         {/* Modal Image Viewer Body (Fits 1 page perfectly without scroll clipping) */}
         <div className="flex-1 min-h-0 p-3 sm:p-5 bg-[#0B0B09] flex items-center justify-center overflow-hidden">
           <a
-            href="/images/resume.jpg"
+            href={asset('/images/resume.jpg')}
             target="_blank"
             rel="noopener noreferrer"
             title="Click to view full size in new tab"
             className="h-full flex items-center justify-center max-w-full"
           >
             <img
-              src="/images/resume.jpg"
+              src={asset('/images/resume.jpg')}
               alt="Abdila Asy Syafiq Resume"
               className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl border border-[#2B2A26] shadow-2xl hover:border-[#D8D0BF]/50 transition-all cursor-zoom-in"
             />

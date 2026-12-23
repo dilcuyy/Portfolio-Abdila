@@ -98,7 +98,7 @@ const FrameOverlay = forwardRef(function FrameOverlay({ activeSection, onOpenMen
       </div>
 
       {/* Floating Top & Bottom Overlays (Desktop only) */}
-      <div className="fixed inset-0 pointer-events-none z-40 hidden md:flex flex-col justify-between p-4 sm:p-6 md:p-8 pl-4 sm:pl-6 md:pl-24 select-none">
+      <div className="fixed inset-0 pointer-events-none z-40 hidden md:flex flex-col justify-between px-4 sm:px-6 md:px-8 pt-4 sm:pt-6 md:pt-8 pb-12 md:pb-20 pl-4 sm:pl-6 md:pl-24 select-none">
         {/* Top Floating Bar */}
         <div className="w-full flex items-center justify-between pointer-events-none">
           <div />
@@ -110,7 +110,7 @@ const FrameOverlay = forwardRef(function FrameOverlay({ activeSection, onOpenMen
             className="font-serif-display italic text-xl sm:text-2xl text-[#F4F1EA] tracking-widest uppercase opacity-80 pb-2 select-none"
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
-            SCROLL ↔
+            SCROLL ↓
           </div>
         </div>
       </div>

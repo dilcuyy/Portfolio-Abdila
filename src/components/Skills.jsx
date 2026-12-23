@@ -9,7 +9,7 @@ export default function Skills() {
     <section
       id="skills"
       data-section-id="skills"
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-14 pb-12 sm:pb-16 md:pt-16 md:pb-16 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative"
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-14 pb-12 sm:pb-16 md:pt-16 md:pb-16 px-5 sm:px-8 md:pl-28 md:pr-16 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative"
     >
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-3 border-b border-[#36332F] w-full">

@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback } from 'react';
 import Preloader from './components/Preloader';
 import FrameOverlay from './components/FrameOverlay';
 import EditorialMenuModal from './components/EditorialMenuModal';
-import HorizontalPan from './components/HorizontalPan';
+import VerticalScroll from './components/VerticalScroll';
 import Hero from './components/Hero';
 import About from './components/About';
 import Education from './components/Education';
@@ -65,8 +65,8 @@ export default function App() {
           onSelectSection={handleSelectSection}
         />
 
-        {/* Main Horizontal Track Container with Direct Ref Performance Optimization */}
-        <HorizontalPan
+        {/* Main Vertical Track Container */}
+        <VerticalScroll
           onActiveSectionChange={setActiveSection}
           frameOverlayRef={frameOverlayRef}
           registerScrollTo={handleRegisterScrollTo}
@@ -81,7 +81,7 @@ export default function App() {
           <Certificates />
           <Gallery onFocusChange={setIsProjectFocused} />
           <Contact onScrollToTop={() => handleSelectSection('home')} />
-        </HorizontalPan>
+        </VerticalScroll>
 
         {/* Resume Lightbox Modal */}
         <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />

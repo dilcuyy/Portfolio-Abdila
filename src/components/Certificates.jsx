@@ -152,7 +152,7 @@ export default function Certificates() {
     <section
       id="certificates"
       data-section-id="certificates"
-      className="w-full md:w-screen md:min-w-[100vw] min-h-[100dvh] md:h-[100dvh] shrink-0 md:snap-start md:snap-always flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b md:border-b-0 md:border-r border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
     >
       <ContourBackground index={3} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow */}
