@@ -1,25 +1,66 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { prefersReducedMotion } from '../lib/motion';
 import ContourBackground from './ContourBackground';
 
 export default function About() {
   const sectionRef = useRef(null);
+  const [quoteHovered, setQuoteHovered] = useState(false);
+  const [typedCount, setTypedCount] = useState(0);
+  const quoteText = '"STILL LEARNING.\nSTAY HUMBLE.\nGROW BY\nDOING."';
+
+  // Animasi typing kutipan "STILL LEARNING..." saat panel kanan di-hover
+  useEffect(() => {
+    if (!quoteHovered) {
+      setTypedCount(0);
+      return;
+    }
+    if (typedCount >= quoteText.length) return;
+    const t = window.setTimeout(() => {
+      setTypedCount((c) => c + 1);
+    }, 45);
+    return () => window.clearTimeout(t);
+  }, [quoteHovered, typedCount, quoteText]);
 
   useEffect(() => {
     if (prefersReducedMotion()) {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.about-el',
-        { opacity: 0, x: 30 },
-        { opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
-      );
-    }, sectionRef);
+    const el = sectionRef.current;
+    if (!el) return;
 
-    return () => ctx.revert();
+    let ctx;
+    const run = () => {
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.about-el',
+          { opacity: 0, x: 30 },
+          { opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
+        );
+      }, sectionRef);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      run();
+      return () => ctx && ctx.revert();
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          run();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      if (ctx) ctx.revert();
+    };
   }, []);
 
   return (
@@ -47,7 +88,7 @@ export default function About() {
         </div>
 
         {/* Bottom 2-Column Explanation Paragraphs */}
-        <div className="about-el grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-4 border-t border-[#36332F] font-sans text-xs text-[#8C8880] leading-relaxed shrink-0">
+        <div className="about-el grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-4 border-t border-[#36332F] font-sans text-xs text-[#A29D93] leading-relaxed shrink-0">
           <p>
             From hands-on IT operations and network troubleshooting as an IT Division Intern at FMM Head Office Bekasi to building academic web systems and database schemas, each experience taught me patience, humility, and the importance of listening first.
           </p>
@@ -58,20 +99,33 @@ export default function About() {
       </div>
 
       {/* Right Half: Dark Charcoal Panel (#1C1B18) with Giant Watermark Typography */}
-      <div className="isolate lg:col-span-6 text-[#F4F1EA] py-10 sm:py-12 md:pt-14 md:pb-12 px-5 sm:px-8 md:px-14 flex flex-col justify-between relative overflow-hidden select-none">
+      <div
+        className="isolate lg:col-span-6 text-[#F4F1EA] py-10 sm:py-12 md:pt-14 md:pb-12 px-5 sm:px-8 md:px-14 flex flex-col justify-between relative overflow-hidden"
+        onMouseEnter={() => setQuoteHovered(true)}
+        onMouseLeave={() => setQuoteHovered(false)}
+      >
         {/* Top Right Eyebrow */}
         <div className="about-el flex justify-between lg:justify-end items-center font-mono text-[11px] sm:text-xs text-[#A29D93] uppercase tracking-widest pb-3 border-b border-[#36332F] shrink-0">
-          <span className="lg:hidden text-[#8C8880]">MOTTO</span>
+          <span className="lg:hidden text-[#A29D93]">MOTTO</span>
           <span>PERSPECTIVE</span>
         </div>
 
         {/* Giant Watermark Serif Typography */}
         <div className="py-8 sm:py-10 md:py-4 my-auto">
-          <h2 className="font-serif-display text-[clamp(32px,5.5vw,72px)] text-[#38342E] md:text-[#2D2A26] uppercase leading-[0.88] tracking-tight">
-            "STILL LEARNING.<br />
-            STAY HUMBLE.<br />
-            GROW BY<br />
-            DOING."
+          <h2
+            aria-label={quoteText}
+            className="font-serif-display text-[clamp(32px,5.5vw,72px)] uppercase leading-[0.88] tracking-tight whitespace-pre-line select-none"
+          >
+            {quoteText.split('').map((char, i) => (
+              <span
+                key={i}
+                className={`transition-colors duration-200 ${
+                  i < typedCount ? 'text-[#A29D93]' : 'text-[#38342E] md:text-[#2D2A26]'
+                }`}
+              >
+                {char}
+              </span>
+            ))}
           </h2>
         </div>
 

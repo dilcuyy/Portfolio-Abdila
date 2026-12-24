@@ -17,6 +17,7 @@ export default function Gallery({ onFocusChange }) {
   const [focusedIndex, setFocusedIndex] = useState(null);
   const [mounted, setMounted] = useState(false);
   const overlayRef = useRef(null);
+  const sectionRef = useRef(null);
 
   const projects = portfolioData.projects || [];
   const focusedProject = focusedIndex !== null ? projects[focusedIndex] : null;
@@ -28,11 +29,36 @@ export default function Gallery({ onFocusChange }) {
     }
   }, [focusedIndex, onFocusChange]);
 
-  // Thumbnails fade/scale in on mount (staggered)
+  // Thumbnails fade/scale in saat section masuk viewport
   useEffect(() => {
-    const t = window.setTimeout(() => setMounted(true), 150);
-    return () => window.clearTimeout(t);
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setMounted(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setMounted(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+
+  // Lock scroll halaman saat preview proyek terbuka
+  useEffect(() => {
+    if (focusedIndex === null) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [focusedIndex]);
 
   // While the preview is open, keep wheel / touch from panning the site behind it
   useEffect(() => {
@@ -82,16 +108,14 @@ export default function Gallery({ onFocusChange }) {
     <section
       id="projects"
       data-section-id="projects"
-      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-6 md:pt-14 md:pb-8 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
+      ref={sectionRef}
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-6 md:pt-14 md:pb-8 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
       <ContourBackground index={4} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
           05 — FEATURED PROJECTS
-        </span>
-        <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#8C8880] uppercase hidden sm:inline">
-          SCATTERED THUMBNAIL SHOWCASE • ABDILA ASY SYAFIQ
         </span>
       </div>
 
@@ -101,29 +125,17 @@ export default function Gallery({ onFocusChange }) {
           <h2 className="font-serif-display text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-[#ECE8E1] font-normal tracking-tight uppercase leading-none">
             ALL WORK
           </h2>
-          <span className="font-serif-display text-base sm:text-xl md:text-2xl text-[#8C8880]">
+          <span className="font-serif-display text-base sm:text-xl md:text-2xl text-[#A29D93]">
             ({projects.length})
           </span>
-          <span className="text-[9px] sm:text-[10px] font-mono text-[#A29D93] uppercase tracking-wider ml-2 hidden lg:inline">
-            [KLIK THUMBNAIL UNTUK FOKUS DETAIL PROYEK]
-          </span>
-        </div>
-
-        {/* Legend + Total */}
-        <div className="sm:col-span-5 flex items-center justify-between sm:justify-end sm:space-x-5">
-          <div className="hidden sm:flex items-center space-x-2 font-mono text-[9px] sm:text-[10px] text-[#8C8880] uppercase tracking-wider">
-            <span className="w-2.5 h-2.5 border border-[#8C8880] bg-[#23221E]" />
-            <span>POSISI &amp; UKURAN ACAK</span>
-          </div>
-
-          <div className="font-mono text-[10px] sm:text-xs text-[#8C8880] uppercase tracking-widest">
-            TOTAL <span className="text-[#ECE8E1] font-semibold">{projects.length} PROJECTS</span>
-          </div>
         </div>
       </div>
 
       {/* SCATTERED THUMBNAILS — posisi acak X & Y, bukan cuma horizontal */}
-      <div className="relative flex-1 min-h-0 w-full flex flex-col gap-5 md:block md:min-h-[340px] my-3 md:my-4">
+      <div
+        data-reveal
+        className="relative flex-1 min-h-0 w-full flex flex-col gap-5 md:block md:min-h-[340px] my-3 md:my-4"
+      >
         {projects.map((project, idx) => {
           const s = SCATTER[idx % SCATTER.length];
           return (
@@ -131,7 +143,7 @@ export default function Gallery({ onFocusChange }) {
               type="button"
               key={project.id}
               onClick={() => setFocusedIndex(idx)}
-              aria-label={`Buka detail proyek ${project.title}`}
+              aria-label={`Open project detail: ${project.title}`}
               style={{
                 '--x': `${s.x}%`,
                 '--y': `${s.y}%`,
@@ -152,6 +164,9 @@ export default function Gallery({ onFocusChange }) {
                 <img
                   src={project.image}
                   alt={project.title}
+                  width="1024"
+                  height="465"
+                  decoding="async"
                   loading="lazy"
                   className="block w-full h-auto grayscale opacity-70 transition-all duration-500 group-hover:grayscale-0 group-hover:opacity-100"
                 />
@@ -161,8 +176,8 @@ export default function Gallery({ onFocusChange }) {
                   {(idx + 1).toString().padStart(2, '0')}
                 </span>
 
-                {/* Hover caption */}
-                <span className="absolute inset-x-0 bottom-0 p-2 sm:p-2.5 bg-gradient-to-t from-[#0B0B09]/95 via-[#0B0B09]/70 to-transparent opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                {/* Hover caption (always visible on touch/mobile) */}
+                <span className="absolute inset-x-0 bottom-0 p-2 sm:p-2.5 bg-gradient-to-t from-[#0B0B09]/95 via-[#0B0B09]/70 to-transparent opacity-100 translate-y-0 md:opacity-0 md:translate-y-2 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
                   <span className="block text-[7px] sm:text-[8px] font-mono uppercase tracking-widest text-[#A29D93] truncate">
                     {project.category}
                   </span>
@@ -176,20 +191,14 @@ export default function Gallery({ onFocusChange }) {
               </div>
 
               {/* Label di bawah thumbnail */}
-              <span className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[8px] sm:text-[9px] uppercase tracking-wider text-[#6A665E] group-hover:text-[#A29D93] transition-colors">
-                <span className="truncate">{project.category?.split(' ')[0]}</span>
+              <span className="mt-1.5 flex items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[#A29D93] group-hover:text-[#ECE8E1] transition-colors">
+                <span className="truncate md:hidden">{project.title}</span>
+                <span className="truncate hidden md:inline">{project.category?.split(' ')[0]}</span>
                 <span className="shrink-0 tabular-nums">{(idx + 1).toString().padStart(2, '0')}</span>
               </span>
             </button>
           );
         })}
-      </div>
-
-      {/* Footer note */}
-      <div className="pt-1.5 border-t border-[#36332F] flex flex-wrap gap-x-4 gap-y-1 justify-between items-center text-[8px] sm:text-[9px] font-mono text-[#6A665E] uppercase tracking-wider w-full shrink-0">
-        <span>SEBARAN ACAK — {projects.length} PROYEK TERPILIH</span>
-        <span className="hidden sm:inline">POSISI / UKURAN / ROTASI: RANDOM</span>
-        <span className="text-[#8C8880]">KLIK THUMBNAIL UNTUK MEMBUKA DETAIL</span>
       </div>
 
       {/* FOCUSED PROJECT — CLEAN SPLIT VIEW (image + text, backdrop only) */}
@@ -211,9 +220,9 @@ export default function Gallery({ onFocusChange }) {
                 <div className="flex items-center space-x-3 font-mono text-[10px] sm:text-xs text-[#D8D0BF] uppercase tracking-widest">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#81C784] animate-pulse" />
                   <span className="font-semibold">
-                    FOKUS PROYEK {(focusedIndex + 1).toString().padStart(2, '0')}
+                    {(focusedIndex + 1).toString().padStart(2, '0')}
                   </span>
-                  <span className="text-[#6A665E]">/ {projects.length.toString().padStart(2, '0')}</span>
+                  <span className="text-[#A29D93]">/ {projects.length.toString().padStart(2, '0')}</span>
                 </div>
 
                 <div className="flex items-center space-x-3 sm:space-x-5 font-mono text-[10px] sm:text-xs uppercase tracking-wider">
@@ -235,7 +244,7 @@ export default function Gallery({ onFocusChange }) {
                     type="button"
                     onClick={() => setFocusedIndex(null)}
                     className="p-1 -mr-1 text-[#A29D93] hover:text-[#ECE8E1] transition-colors cursor-pointer"
-                    aria-label="Tutup detail proyek"
+                    aria-label="Close project detail"
                   >
                     <X size={18} />
                   </button>
@@ -250,20 +259,19 @@ export default function Gallery({ onFocusChange }) {
                     <img
                       src={focusedProject.image}
                       alt={focusedProject.title}
+                      width="1024"
+                      height="465"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
-                  </div>
-                  <div className="mt-2 flex items-center justify-between font-mono text-[8px] sm:text-[9px] text-[#6A665E] uppercase tracking-wider">
-                    <span>{focusedProject.id?.toUpperCase()}</span>
-                    <span>PREVIEW 1024 × 465</span>
                   </div>
                 </div>
 
                 {/* TEXT */}
                 <div className="lg:col-span-5">
-                  <div className="flex items-center space-x-2 font-mono text-[9px] sm:text-[10px] text-[#8C8880] uppercase tracking-widest">
+                  <div className="flex items-center space-x-2 font-mono text-[9px] sm:text-[10px] text-[#A29D93] uppercase tracking-widest">
                     <span className="text-[#ECE8E1]">{focusedProject.category}</span>
-                    <span className="text-[#6A665E]">•</span>
+                    <span className="text-[#A29D93]">•</span>
                     <span>2026</span>
                   </div>
 
@@ -277,7 +285,7 @@ export default function Gallery({ onFocusChange }) {
 
                   {focusedProject.tech && (
                     <div className="mt-5 pt-3 border-t border-[#36332F]">
-                      <h4 className="text-[9px] font-mono uppercase tracking-widest text-[#6A665E] mb-1.5">
+                      <h4 className="text-[9px] font-mono uppercase tracking-widest text-[#A29D93] mb-1.5">
                         TECHNOLOGIES & TOOLS
                       </h4>
                       <p className="text-[10px] sm:text-[11px] font-mono text-[#D5CEC4] uppercase tracking-wider leading-relaxed">
@@ -286,15 +294,14 @@ export default function Gallery({ onFocusChange }) {
                     </div>
                   )}
 
-                  <div className="mt-6 flex items-center justify-between font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[#6A665E]">
+                  <div className="mt-6 flex items-center justify-between font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-[#A29D93]">
                     <button
                       type="button"
                       onClick={() => setFocusedIndex(null)}
                       className="text-[#ECE8E1] hover:text-white transition-colors cursor-pointer"
                     >
-                      TUTUP [ESC]
+                      CLOSE [ESC]
                     </button>
-                    <span>← → UNTUK NAVIGASI</span>
                   </div>
                 </div>
               </div>

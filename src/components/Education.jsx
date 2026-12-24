@@ -1,7 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 
 export default function Education() {
   const [activeStep, setActiveStep] = useState(1); // default ke universitas
+  const detailRef = useRef(null);
+
+  const handleSelectStep = (idx) => {
+    setActiveStep(idx);
+    // Di mobile panel detail ada di bawah timeline — auto scroll biar perubahannya kelihatan
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && detailRef.current) {
+      window.setTimeout(() => {
+        const top = detailRef.current.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 60);
+    }
+  };
 
   // Data disamakan dengan CV: hanya 2 jenjang pendidikan (SMA & Universitas)
   const journeySteps = [
@@ -55,119 +67,102 @@ export default function Education() {
 
   const current = journeySteps[activeStep];
   const stepCount = journeySteps.length;
-  const edgeOffset = 100 / (stepCount * 2); // 25% untuk 2 waypoint
-  const progress = stepCount > 1 ? (activeStep / (stepCount - 1)) * (100 - edgeOffset * 2) : 0;
 
   return (
     <section
       id="academic"
       data-section-id="academic"
-      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-6 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
+      className="w-full min-h-[100dvh] flex flex-col pt-16 pb-6 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
       {/* Top Header Eyebrow */}
-      <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
-        <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
+      <div className="flex justify-between items-center pb-2 border-b border-[#36332F] w-full shrink-0">
+        <span className="text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
           03 — EDUCATION
         </span>
-        <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#8C8880] uppercase hidden sm:inline">
+        <span className="text-xs font-mono tracking-widest text-[#A29D93] uppercase hidden sm:inline">
           SMAN 8 KOTA BEKASI • UNIV. BANI SALEH
         </span>
       </div>
 
       {/* Main Section Header */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end border-b border-[#36332F] pb-1.5 w-full shrink-0">
-        <div className="sm:col-span-7 flex items-baseline space-x-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end border-b border-[#36332F] pb-2 w-full shrink-0 pt-3">
+        <div className="sm:col-span-7 flex items-baseline flex-wrap gap-x-3 gap-y-1">
           <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#ECE8E1] font-normal tracking-tight uppercase leading-none">
             EDUCATION
           </h2>
-          <span className="font-serif-display text-base sm:text-lg md:text-xl text-[#8C8880]">
-            ({stepCount} WAYPOINTS)
-          </span>
         </div>
 
         {/* Waypoint Selector Controls */}
-        <div className="sm:col-span-5 flex items-center justify-between sm:justify-end space-x-1.5 font-mono text-xs">
-          <span className="text-[#8C8880] uppercase tracking-wider hidden md:inline text-[10px]">
-            WAYPOINT:
-          </span>
-          <div className="flex items-center space-x-1 w-full sm:w-auto justify-between sm:justify-end">
+        <div className="sm:col-span-5 flex items-center justify-end gap-2 font-mono">
+          <div className="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
             {journeySteps.map((step, idx) => (
               <button
                 key={step.id}
                 type="button"
-                onClick={() => setActiveStep(idx)}
-                className={`flex-1 sm:flex-initial px-2 py-1 sm:py-0.5 border transition-all cursor-pointer uppercase tracking-wider text-[9px] sm:text-[10px] text-center ${
+                onClick={() => handleSelectStep(idx)}
+                className={`flex-1 sm:flex-initial px-3 py-1.5 border transition-all cursor-pointer uppercase tracking-wider text-[11px] sm:text-xs text-center ${
                   activeStep === idx
                     ? 'border-[#ECE8E1] bg-[#ECE8E1] text-[#1C1B18] font-bold'
-                    : 'border-[#36332F] bg-[#23221E] text-[#8C8880] hover:text-[#ECE8E1] hover:border-[#8C8880]'
+                    : 'border-[#36332F] bg-[#23221E] text-[#A29D93] hover:text-[#ECE8E1] hover:border-[#8C8880]'
                 }`}
               >
-                0{step.stepNum} {step.tabLabel}
+                {step.tabLabel}
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Main Stage: Simple Straight Journey Map + Right Dossier Card */}
+      {/* Main Stage: Vertical Journey Map + Right Dossier */}
       <div
         data-no-pan="true"
-        className="my-auto w-full max-w-7xl grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch py-0.5"
+        className="flex-1 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start content-center py-5 sm:py-7"
       >
-        {/* Left Column: flat one-line journey map, tanpa background dekoratif */}
-        <div className="md:col-span-6 lg:col-span-7 flex flex-col justify-between min-h-[220px] py-1">
-          {/* Stage Metadata */}
-          <div className="w-full flex items-center justify-between font-mono text-[9px] uppercase tracking-wider pb-1.5 border-b border-[#36332F]/60 shrink-0">
-            <span className="text-[#8C8880]">WAYPOINT 0{current.stepNum} / 0{stepCount}</span>
-            <span className="flex items-center space-x-1.5 text-[#ECE8E1] truncate max-w-[180px] sm:max-w-none">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ECE8E1]" />
-              <span>{current.title}</span>
-            </span>
-          </div>
+        {/* Left Column: vertical timeline */}
+        <div data-reveal className="md:col-span-6 lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+          {/* Vertical Rail with Waypoints */}
+          <div className="relative w-full py-1">
+            <ol className="relative flex flex-col w-full">
+              {journeySteps.map((step, idx) => {
+                const isActive = activeStep === idx;
+                const isLast = idx === stepCount - 1;
+                const segmentFilled = idx < activeStep;
+                return (
+                  <li key={step.id} className={`relative ${isLast ? '' : 'pb-6 sm:pb-8'}`}>
+                    {/* Connector line to next waypoint */}
+                    {!isLast && (
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-4 top-8 w-px transition-colors duration-300 ${
+                          segmentFilled ? 'bg-[#ECE8E1]' : 'bg-[#36332F]'
+                        }`}
+                        style={{ height: 'calc(100% - 2rem)' }}
+                      />
+                    )}
 
-          {/* Straight Rail with Waypoints */}
-          <div className="relative w-full flex-1 flex items-center py-6 sm:py-8">
-            <div className="relative w-full">
-              {/* Base rail: lurus dari pusat node pertama ke pusat node terakhir */}
-              <div
-                className="absolute top-3.5 h-px bg-[#36332F]"
-                style={{ left: `${edgeOffset}%`, right: `${edgeOffset}%` }}
-              />
-              {/* Progress rail: terisi lurus sesuai waypoint aktif */}
-              <div
-                className="absolute top-3.5 h-px bg-[#ECE8E1] transition-all duration-500 ease-out"
-                style={{ left: `${edgeOffset}%`, width: `${progress}%` }}
-              />
-
-              <ol
-                className="relative grid w-full"
-                style={{ gridTemplateColumns: `repeat(${stepCount}, minmax(0, 1fr))` }}
-              >
-                {journeySteps.map((step, idx) => {
-                  const isActive = activeStep === idx;
-                  return (
-                    <li key={step.id} className="flex justify-center">
-                      <button
-                        type="button"
-                        onClick={() => setActiveStep(idx)}
-                        aria-pressed={isActive}
-                        className="group flex w-full cursor-pointer flex-col items-center px-1 text-center focus:outline-none"
+                    <button
+                      type="button"
+                      onClick={() => handleSelectStep(idx)}
+                      aria-pressed={isActive}
+                      className="group flex w-full cursor-pointer items-start gap-4 sm:gap-5 text-left focus:outline-none"
+                    >
+                      {/* Node */}
+                      <span
+                        className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold transition-all duration-300 ${
+                          isActive
+                            ? 'border-[#ECE8E1] bg-[#ECE8E1] text-[#1C1B18]'
+                            : 'border-[#8C8880] bg-[#1C1B18] text-[#A29D93] group-hover:border-[#ECE8E1] group-hover:text-[#ECE8E1]'
+                        }`}
                       >
-                        {/* Node */}
-                        <span
-                          className={`relative z-10 flex h-7 w-7 items-center justify-center rounded-full border font-mono text-[10px] font-bold transition-all duration-300 ${
-                            isActive
-                              ? 'border-[#ECE8E1] bg-[#ECE8E1] text-[#1C1B18]'
-                              : 'border-[#8C8880] bg-[#1C1B18] text-[#8C8880] group-hover:border-[#ECE8E1] group-hover:text-[#ECE8E1]'
-                          }`}
-                        >
-                          {step.stepNum}
-                        </span>
+                        {step.stepNum}
+                      </span>
 
+                      {/* Text content */}
+                      <span className="flex min-w-0 flex-col pt-0.5">
                         {/* Period */}
                         <span
-                          className={`mt-2.5 font-mono text-[9px] uppercase tracking-wider transition-colors duration-300 ${
-                            isActive ? 'text-[#ECE8E1]' : 'text-[#8C8880] group-hover:text-[#D5CEC4]'
+                          className={`font-mono text-[11px] sm:text-xs uppercase tracking-wider transition-colors duration-300 ${
+                            isActive ? 'text-[#ECE8E1]' : 'text-[#A29D93] group-hover:text-[#D5CEC4]'
                           }`}
                         >
                           {step.period}
@@ -175,7 +170,7 @@ export default function Education() {
 
                         {/* Short Title */}
                         <span
-                          className={`mt-1 font-serif-display text-[11px] sm:text-sm md:text-base leading-tight transition-colors duration-300 ${
+                          className={`mt-1 font-serif-display text-xl sm:text-2xl md:text-3xl leading-tight transition-colors duration-300 ${
                             isActive ? 'text-[#ECE8E1]' : 'text-[#A29D93] group-hover:text-[#ECE8E1]'
                           }`}
                         >
@@ -183,60 +178,47 @@ export default function Education() {
                         </span>
 
                         {/* Role tag */}
-                        <span className="mt-1 hidden font-mono text-[8px] uppercase tracking-widest text-[#8C8880] sm:block">
+                        <span className="mt-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#A29D93]">
                           {step.shortRole}
                         </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
 
-          {/* Interactive Navigation Hint */}
-          <div className="w-full flex items-center justify-between font-mono text-[8px] sm:text-[9px] uppercase tracking-wider border-t border-[#36332F]/60 pt-1.5 shrink-0">
-            <span>CLICK A WAYPOINT TO INSPECT</span>
-            <span className="text-[#ECE8E1] font-semibold">{current.status}</span>
-          </div>
         </div>
 
-        {/* Right Column: flat waypoint summary — tanpa background, teks minimal */}
-        <div className="md:col-span-6 lg:col-span-5 flex flex-col justify-between gap-3 py-1">
-          {/* Baris identitas waypoint */}
-          <div className="w-full flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-wider pb-1.5 border-b border-[#36332F]/60 shrink-0">
-            <span className="text-[#ECE8E1] truncate">
-              WAYPOINT 0{current.stepNum} — {current.badge}
-            </span>
-            <span className="text-[#8C8880] shrink-0">{current.period}</span>
-          </div>
-
+        {/* Right Column: waypoint detail */}
+        <div ref={detailRef} data-reveal style={{ '--reveal-delay': '120ms' }} className="md:col-span-6 lg:col-span-5 flex flex-col gap-4 sm:gap-5">
           {/* Judul + role */}
           <div>
-            <h3 className="font-serif-display text-xl sm:text-2xl md:text-3xl text-[#ECE8E1] font-normal leading-none">
+            <h3 className="font-serif-display text-2xl sm:text-3xl md:text-4xl text-[#ECE8E1] font-normal leading-none">
               {current.title}
             </h3>
-            <div className="mt-2 font-mono text-[10px] sm:text-xs text-[#D5CEC4]">
+            <div className="mt-2.5 font-mono text-sm sm:text-base text-[#D5CEC4]">
               {current.role}
             </div>
-            <div className="mt-1.5 font-mono text-[9px] sm:text-[10px] text-[#8C8880] uppercase tracking-wider">
+            <div className="mt-2 font-mono text-[11px] sm:text-xs text-[#A29D93] uppercase tracking-wider">
               {current.location} • <span className="text-[#ECE8E1]">{current.status}</span>
             </div>
           </div>
 
           {/* Highlights / Activities (sesuai CV) */}
           {current.highlights.length > 0 && (
-            <div className="pt-2 border-t border-[#36332F]/60">
-              <span className="font-mono text-[8px] uppercase tracking-widest text-[#8C8880]">
+            <div className="pt-3 border-t border-[#36332F]/60">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-[#A29D93]">
                 ACTIVITIES &amp; CERTIFICATIONS
               </span>
-              <ul className="mt-1.5 space-y-1">
+              <ul className="mt-2 space-y-1.5">
                 {current.highlights.map((item, i) => (
                   <li
                     key={i}
-                    className="flex gap-2 font-mono text-[9px] sm:text-[10px] text-[#D5CEC4] leading-snug"
+                    className="flex gap-2.5 font-mono text-xs sm:text-[13px] text-[#D5CEC4] leading-relaxed"
                   >
-                    <span className="text-[#8C8880] shrink-0">
+                    <span className="text-[#A29D93] shrink-0">
                       {(i + 1).toString().padStart(2, '0')}
                     </span>
                     <span>{item}</span>
@@ -247,14 +229,14 @@ export default function Education() {
           )}
 
           {/* Data ringkas: 2 kolom teks polos, tanpa box */}
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-2 border-t border-[#36332F]/60">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-3 pt-3 border-t border-[#36332F]/60">
             {current.stats.map((st, sIdx) => (
               <div key={sIdx} className="flex flex-col">
-                <span className="font-mono text-[8px] uppercase tracking-widest text-[#8C8880]">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#A29D93]">
                   {st.label}
                 </span>
                 <span
-                  className={`font-mono text-[10px] sm:text-[11px] ${
+                  className={`font-mono text-xs sm:text-sm ${
                     st.highlight ? 'text-[#ECE8E1] font-semibold' : 'text-[#D5CEC4]'
                   }`}
                 >
@@ -264,12 +246,6 @@ export default function Education() {
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Footer Bar */}
-      <div className="pt-1.5 border-t border-[#36332F] flex flex-wrap gap-2 justify-between items-center text-[9px] sm:text-[10px] font-mono text-[#8C8880] uppercase tracking-wider w-full shrink-0">
-        <span>2-STAGE EDUCATION: SMAN 8 KOTA BEKASI (FEB 2020 – FEB 2022) → UNIV. BANI SALEH (MAR 2023 – SEP 2027)</span>
-        <span>ABDILA ASY SYAFIQ</span>
       </div>
     </section>
   );

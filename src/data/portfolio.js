@@ -207,10 +207,9 @@ export const portfolioData = {
 
   contact: {
     headline: "LET'S WORK TOGETHER.",
-    subhead: "Have a project, collaboration opportunity, or just want to say hello? Drop a message below.",
+    subhead: "Have a project, collaboration opportunity, or just want to say hello? Reach out via email or connect on any of the social channels.",
     email: "abdilaasy00@gmail.com",
     phone: "+62 895 1793 9138",
-    web3formsKey: "22f2b422-cafa-46ce-80f9-0c590e6348d8",
     socials: [
       { name: "LinkedIn", url: "https://www.linkedin.com/in/abdila-asy-syafiq", handle: "abdila-asy-syafiq" },
       { name: "GitHub", url: "https://github.com/dilcuyy", handle: "@dilcuyy" },

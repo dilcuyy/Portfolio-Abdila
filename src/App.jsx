@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Preloader from './components/Preloader';
 import FrameOverlay from './components/FrameOverlay';
 import EditorialMenuModal from './components/EditorialMenuModal';
@@ -10,9 +10,16 @@ import Certificates from './components/Certificates';
 import Gallery from './components/Gallery';
 import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
+import { initScrollReveal } from './lib/reveal';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    try {
+      return !sessionStorage.getItem('portfolio-preloader-seen');
+    } catch {
+      return true;
+    }
+  });
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -41,11 +48,26 @@ export default function App() {
     }
   }, []);
 
+  const handlePreloaderComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem('portfolio-preloader-seen', '1');
+    } catch {
+      /* ignore */
+    }
+    setLoading(false);
+  }, []);
+
+  // Reveal elemen [data-reveal] saat masuk viewport
+  useEffect(() => {
+    const cleanup = initScrollReveal();
+    return cleanup;
+  }, []);
+
   return (
     <>
-      {loading && <Preloader onComplete={() => setLoading(false)} />}
+      {loading && <Preloader onComplete={handlePreloaderComplete} />}
 
-      <div className="bg-[#0B0B09] text-[#F2EEE5] relative w-full min-h-screen overflow-x-hidden select-none">
+      <div className="bg-[#0B0B09] text-[#F2EEE5] relative w-full min-h-screen overflow-x-hidden">
         {/* Subtle Grain Texture */}
         <div className="editorial-grain" />
 
@@ -55,6 +77,7 @@ export default function App() {
           activeSection={activeSection}
           onOpenMenu={() => setIsMenuOpen(true)}
           onNextSection={handleNextSection}
+          onSelectSection={handleSelectSection}
         />
 
         {/* Fullscreen Editorial Navigation Menu */}

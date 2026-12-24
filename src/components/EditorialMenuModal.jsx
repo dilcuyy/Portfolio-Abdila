@@ -12,6 +12,16 @@ export default function EditorialMenuModal({ isOpen, onClose, activeSection, onS
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
+  // Lock scroll halaman di belakang menu
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const menuItems = [
@@ -24,7 +34,7 @@ export default function EditorialMenuModal({ isOpen, onClose, activeSection, onS
   ];
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] bg-[#1C1B18] flex flex-col justify-between p-4 sm:p-6 md:p-8 select-none overflow-y-auto">
+    <div className="fixed inset-0 z-[100] bg-[#1C1B18] flex flex-col justify-between p-4 sm:p-6 md:p-8 overflow-y-auto">
       {/* Top Bar inside Menu */}
       <div className="w-full flex items-center justify-between border-b border-[#36332F] pb-3 shrink-0">
         <div className="flex items-center space-x-3">

@@ -35,9 +35,6 @@ export default function Hero({ onOpenResume, onExploreWork }) {
       <ContourBackground index={0} className="absolute inset-0 -z-10" />
       {/* Top Tagline */}
       <div className="hero-el pt-2 flex items-center justify-between sm:justify-end font-mono text-[11px] sm:text-xs text-[#A29D93] shrink-0">
-        <span className="sm:hidden uppercase tracking-widest text-[#F4F1EA]">
-          01 / FOLIO
-        </span>
         <span className="uppercase tracking-widest">
           UNIVERSITAS BANI SALEH
         </span>
@@ -62,8 +59,6 @@ export default function Hero({ onOpenResume, onExploreWork }) {
             {/* Left Accent: Editorial Typographic Notation (No Slop Badges) */}
             <div className="space-y-1.5 pb-1 font-mono select-none">
               <div className="flex items-center space-x-2 text-[10px] text-[#A29D93] uppercase tracking-[0.2em]">
-                <span className="text-[#F4F1EA]">01</span>
-                <span>/</span>
                 <span>BEKASI, ID</span>
               </div>
               <div className="text-xs text-[#F4F1EA] uppercase tracking-wider font-medium">
@@ -79,6 +74,10 @@ export default function Hero({ onOpenResume, onExploreWork }) {
               <img
                 src={asset('/images/education-photo.jpg')}
                 alt="Abdila Asy Syafiq"
+                width="896"
+                height="1200"
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500 ease-out"
               />
               <div className="absolute bottom-1 right-1.5 px-1 bg-[#1C1B18]/80 font-mono text-[9px] uppercase tracking-wider text-[#A29D93]">

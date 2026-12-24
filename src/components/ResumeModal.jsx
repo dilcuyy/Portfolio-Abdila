@@ -40,6 +40,14 @@ export default function ResumeModal({ isOpen, onClose }) {
           <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
             <a
               href={asset('/resume.pdf')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-full border border-[#D8D0BF]/60 text-[#ECE8E1] text-xs font-mono font-bold uppercase tracking-wider hover:bg-white/[0.08] transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ios-press"
+            >
+              <span>Open PDF</span>
+            </a>
+            <a
+              href={asset('/resume.pdf')}
               download="ABDILA ASY SYAFIQ-resume.pdf"
               className="px-3.5 py-1.5 rounded-full bg-[#D8D0BF] text-[#0B0B09] text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#F2EEE5] transition-all flex items-center space-x-1.5 whitespace-nowrap shrink-0 ios-press shadow-sm"
             >
@@ -68,6 +76,9 @@ export default function ResumeModal({ isOpen, onClose }) {
             <img
               src={asset('/images/resume.jpg')}
               alt="Abdila Asy Syafiq Resume"
+              width="1270"
+              height="1796"
+              decoding="async"
               className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl border border-[#2B2A26] shadow-2xl hover:border-[#D8D0BF]/50 transition-all cursor-zoom-in"
             />
           </a>

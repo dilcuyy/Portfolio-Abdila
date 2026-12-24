@@ -1,21 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { portfolioData } from '../data/portfolio';
 import ContourBackground from './ContourBackground';
 
 export default function Contact({ onScrollToTop }) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(portfolioData.contact.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <section
       id="contact"
       data-section-id="contact"
-      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-6 md:pt-16 md:pb-16 px-4 sm:px-6 md:pl-28 md:pr-16 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-6 md:pt-16 md:pb-16 px-4 sm:px-6 md:pl-28 md:pr-16 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
       <ContourBackground index={5} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow (Identical padding & border-b as previous sections) */}
@@ -26,14 +18,14 @@ export default function Contact({ onScrollToTop }) {
         <button
           type="button"
           onClick={onScrollToTop}
-          className="text-xs font-mono tracking-widest text-[#8C8880] hover:text-[#ECE8E1] uppercase cursor-pointer transition-colors"
+          className="text-xs font-mono tracking-widest text-[#A29D93] hover:text-[#ECE8E1] uppercase cursor-pointer transition-colors"
         >
           BACK TO START ↑
         </button>
       </div>
 
       {/* Main Content Area */}
-      <div className="my-6 md:my-auto space-y-4 w-full max-w-7xl">
+      <div data-reveal className="my-6 md:my-auto space-y-4 w-full max-w-7xl">
         {/* Title Header: NEXT CHAPTER */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end border-b border-[#36332F] pb-3 w-full">
           <div className="lg:col-span-8">
@@ -41,7 +33,7 @@ export default function Contact({ onScrollToTop }) {
               NEXT CHAPTER
             </h2>
           </div>
-          <div className="lg:col-span-4 text-[11px] font-mono text-[#8C8880] uppercase leading-relaxed tracking-wider">
+          <div className="lg:col-span-4 text-[11px] font-mono text-[#A29D93] uppercase leading-relaxed tracking-wider">
             ✦ OPEN FOR FREELANCE INQUIRIES, FULL-TIME POSITIONS & CREATIVE COLLABORATIONS.
           </div>
         </div>
@@ -51,21 +43,23 @@ export default function Contact({ onScrollToTop }) {
           {/* Left Column: Email & Direct Contact Statement */}
           <div className="lg:col-span-7 bg-[#23221E] border border-[#36332F] p-4 sm:p-5 space-y-4 flex flex-col justify-between">
             <div className="space-y-2">
-              <span className="text-[10px] font-mono text-[#8C8880] uppercase tracking-widest block">
+              <span className="text-[10px] font-mono text-[#A29D93] uppercase tracking-widest block">
                 DIRECT EMAIL INQUIRY
               </span>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(portfolioData.contact.email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group text-left focus:outline-none cursor-pointer block w-full"
+                aria-label={`Compose email to ${portfolioData.contact.email}`}
               >
                 <span className="font-serif-display text-xl sm:text-3xl md:text-4xl lg:text-5xl text-[#ECE8E1] underline decoration-[#36332F] group-hover:decoration-[#ECE8E1] transition-colors block break-all">
                   {portfolioData.contact.email}
                 </span>
-                <span className="text-[10px] font-mono text-[#8C8880] group-hover:text-[#D5CEC4] mt-2 block">
-                  {copied ? '✓ COPIED TO CLIPBOARD' : '(CLICK TO COPY EMAIL)'}
+                <span className="text-[10px] font-mono text-[#A29D93] group-hover:text-[#D5CEC4] mt-2 block">
+                  (CLICK TO COMPOSE EMAIL)
                 </span>
-              </button>
+              </a>
             </div>
 
             <p className="text-xs font-mono text-[#D5CEC4] leading-relaxed border-t border-[#36332F] pt-3 uppercase tracking-wider">
@@ -76,7 +70,7 @@ export default function Contact({ onScrollToTop }) {
           {/* Right Column: Social Networks & Location Availability Box */}
           <div className="lg:col-span-5 bg-[#23221E] border border-[#36332F] p-4 sm:p-5 space-y-4 flex flex-col justify-between font-mono text-xs">
             <div className="space-y-2">
-              <span className="text-[10px] text-[#8C8880] uppercase tracking-widest block border-b border-[#36332F] pb-1.5">
+              <span className="text-[10px] text-[#A29D93] uppercase tracking-widest block border-b border-[#36332F] pb-1.5">
                 SOCIAL CHANNELS & NETWORKS
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -89,23 +83,23 @@ export default function Contact({ onScrollToTop }) {
                     className="px-3 py-2.5 border border-[#36332F] bg-[#1C1B18] text-[#ECE8E1] hover:border-[#ECE8E1] hover:bg-[#2D2B26] active:bg-[#2D2B26] transition-all flex items-center justify-between group text-xs"
                   >
                     <span>{social.name}</span>
-                    <span className="text-[#8C8880] group-hover:text-[#ECE8E1]">↗</span>
+                    <span className="text-[#A29D93] group-hover:text-[#ECE8E1]">↗</span>
                   </a>
                 ))}
               </div>
             </div>
 
             <div className="p-3 bg-[#1C1B18] border border-[#36332F] text-[#D5CEC4] space-y-0.5">
-              <span className="text-[#8C8880] uppercase text-[9px] block">LOCATION & AVAILABILITY</span>
+              <span className="text-[#A29D93] uppercase text-[9px] block">LOCATION & AVAILABILITY</span>
               <p className="font-semibold text-xs text-[#ECE8E1]">BEKASI, INDONESIA (GMT+7)</p>
-              <p className="text-[10px] text-[#8C8880]">AVAILABLE FOR FREELANCE & FULL-TIME ROLES</p>
+              <p className="text-[10px] text-[#A29D93]">AVAILABLE FOR FREELANCE & FULL-TIME ROLES</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Footer Bar (Identical padding & border-t as previous sections) */}
-      <div className="pt-3 border-t border-[#36332F] flex flex-wrap gap-2 justify-between items-center text-[10px] font-mono text-[#8C8880] uppercase tracking-wider w-full">
+      <div className="pt-3 border-t border-[#36332F] flex flex-wrap gap-2 justify-between items-center text-[10px] font-mono text-[#A29D93] uppercase tracking-wider w-full">
         <span>WHERE CODE & DESIGN FIND THEIR FORM</span>
         <span>© {new Date().getFullYear()} ABDILA ASY SYAFIQ</span>
       </div>

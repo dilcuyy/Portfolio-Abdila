@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { portfolioData } from '../data/portfolio';
 import { ExternalLink, X, FileText } from './Icons';
 import ContourBackground from './ContourBackground';
@@ -24,6 +25,16 @@ export default function Certificates() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Lock scroll halaman saat modal PDF terbuka
+  useEffect(() => {
+    if (!selectedPdf) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [selectedPdf]);
+
   // Smooth Auto-Play Slider
   useEffect(() => {
     if (isPaused || selectedPdf || total <= 1) return;
@@ -42,6 +53,40 @@ export default function Certificates() {
   const handleNext = () => {
     setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
   };
+
+  const openCertModal = (idx, cert) => {
+    setActiveIndex(idx);
+    setSelectedPdf(cert);
+  };
+
+  const handleModalPrev = () => {
+    const next = (activeIndex - 1 + total) % total;
+    setActiveIndex(next);
+    setSelectedPdf(certificates[next]);
+  };
+
+  const handleModalNext = () => {
+    const next = (activeIndex + 1) % total;
+    setActiveIndex(next);
+    setSelectedPdf(certificates[next]);
+  };
+
+  // Navigasi kiri/kanan saat modal sertifikat terbuka
+  useEffect(() => {
+    if (!selectedPdf) return;
+    const onKey = (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        handleModalPrev();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        handleModalNext();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPdf, activeIndex, total]);
 
   // Drag & Swipe handling
   const handleDragStart = (clientX, clientY = 0) => {
@@ -152,16 +197,13 @@ export default function Certificates() {
     <section
       id="certificates"
       data-section-id="certificates"
-      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative select-none overflow-hidden isolate"
+      className="w-full min-h-[100dvh] flex flex-col justify-between pt-16 pb-5 md:pt-12 md:pb-5 px-4 sm:px-6 md:pl-28 md:pr-14 lg:pl-32 border-b border-[#36332F] bg-[#1C1B18] relative overflow-hidden isolate"
     >
       <ContourBackground index={3} className="absolute inset-0 -z-10" />
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
-          04 — CERTIFICATES & CREDENTIALS
-        </span>
-        <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#8C8880] uppercase hidden sm:inline">
-          VERIFIED LICENSES & CERTIFICATIONS
+          04 — CERTIFICATES &amp; CREDENTIALS
         </span>
       </div>
 
@@ -171,21 +213,22 @@ export default function Certificates() {
           <h2 className="font-serif-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-[#ECE8E1] font-normal tracking-tight uppercase leading-none">
             CERTIFICATES
           </h2>
-          <span className="font-serif-display text-base sm:text-lg md:text-xl text-[#8C8880]">
+          <span className="font-serif-display text-base sm:text-lg md:text-xl text-[#A29D93]">
             ({total})
           </span>
         </div>
 
         {/* Counter & Prev / Next Controls */}
         <div className="sm:col-span-5 flex items-center justify-between sm:justify-end space-x-3">
-          <div className="font-mono text-[10px] sm:text-xs text-[#8C8880] uppercase tracking-widest">
-            ACTIVE <span className="text-[#ECE8E1] font-semibold">0{activeIndex + 1}</span> / 0{total}
+          <div className="font-mono text-[10px] sm:text-xs text-[#A29D93] uppercase tracking-widest">
+            <span className="text-[#ECE8E1] font-semibold">0{activeIndex + 1}</span> / 0{total}
           </div>
 
           <div className="flex items-center space-x-1.5 font-mono text-xs">
             <button
               type="button"
               onClick={handlePrev}
+              aria-label="Previous certificate"
               className="px-2.5 sm:px-3 py-1 border border-[#36332F] bg-[#23221E] text-[#ECE8E1] hover:border-[#ECE8E1] hover:bg-[#2D2B26] active:bg-[#2D2B26] uppercase tracking-wider transition-all flex items-center space-x-1 cursor-pointer text-[10px] sm:text-xs"
             >
               <span>← PREV</span>
@@ -193,6 +236,7 @@ export default function Certificates() {
             <button
               type="button"
               onClick={handleNext}
+              aria-label="Next certificate"
               className="px-2.5 sm:px-3 py-1 border border-[#36332F] bg-[#23221E] text-[#ECE8E1] hover:border-[#ECE8E1] hover:bg-[#2D2B26] active:bg-[#2D2B26] uppercase tracking-wider transition-all flex items-center space-x-1 cursor-pointer text-[10px] sm:text-xs"
             >
               <span>NEXT →</span>
@@ -204,6 +248,7 @@ export default function Certificates() {
       {/* 3D Rotating Block Carousel Area */}
       <div
         data-no-pan="true"
+        data-reveal
         className="my-auto relative w-full h-[320px] xs:h-[340px] sm:h-[350px] md:h-[360px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y"
         style={{ perspective: '1100px', perspectiveOrigin: '50% 50%' }}
         onMouseEnter={() => setIsPaused(true)}
@@ -248,6 +293,9 @@ export default function Certificates() {
                   <img
                     src={cert.image}
                     alt={cert.title}
+                    width="1280"
+                    height="906"
+                    decoding="async"
                     className="w-full h-full object-cover object-top"
                     loading="lazy"
                   />
@@ -261,7 +309,7 @@ export default function Certificates() {
                 {/* Content Section */}
                 <div className="p-2 sm:p-2.5 shrink-0 flex flex-col justify-between space-y-1">
                   <div className="space-y-0.5">
-                    <span className="text-[8px] font-mono text-[#8C8880] uppercase tracking-wider line-clamp-1 block">
+                    <span className="text-[8px] font-mono text-[#A29D93] uppercase tracking-wider line-clamp-1 block">
                       {cert.category}
                     </span>
 
@@ -280,7 +328,7 @@ export default function Certificates() {
                       {cert.tags?.slice(0, 2).map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="px-1 py-0.5 border border-[#36332F] bg-[#1C1B18] text-[7.5px] sm:text-[8px] font-mono text-[#8C8880] uppercase tracking-wider"
+                          className="px-1 py-0.5 border border-[#36332F] bg-[#1C1B18] text-[7.5px] sm:text-[8px] font-mono text-[#A29D93] uppercase tracking-wider"
                         >
                           {tag}
                         </span>
@@ -292,7 +340,7 @@ export default function Certificates() {
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setSelectedPdf(cert);
+                          openCertModal(idx, cert);
                         }}
                         className="flex-1 py-1 px-2 border border-[#36332F] bg-[#1C1B18] hover:border-[#ECE8E1] hover:bg-[#2D2B26] text-[9.5px] sm:text-[10px] font-mono text-[#ECE8E1] uppercase tracking-wider transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
                       >
@@ -319,53 +367,97 @@ export default function Certificates() {
         </div>
       </div>
 
-      {/* Footer Bar */}
-      <div className="pt-1.5 border-t border-[#36332F] flex flex-wrap gap-2 justify-between items-center text-[9px] sm:text-[10px] font-mono text-[#8C8880] uppercase tracking-wider w-full shrink-0">
-        <span>SWIPE OR USE ARROWS TO ROTATE CERTIFICATE BLOCKS</span>
-        <span>ABDILA ASY SYAFIQ</span>
-      </div>
+      {/* Certificate Preview Modal (portal ke body biar di atas overlay & tidak kepotong) */}
+      {selectedPdf &&
+        createPortal(
+          <div className="fixed inset-0 z-[9990] bg-[#0B0B09]/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8">
+            {/* Klik backdrop untuk tutup */}
+            <div
+              className="absolute inset-0 cursor-pointer"
+              onClick={() => setSelectedPdf(null)}
+            />
 
-      {/* PDF Modal Viewer */}
-      {selectedPdf && (
-        <div className="fixed inset-0 z-[9990] bg-[#0B0B09]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-10">
-          <div className="bg-[#1C1B18] border border-[#36332F] w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl relative">
-            <div className="px-5 py-3 border-b border-[#36332F] flex items-center justify-between bg-[#23221E] gap-4">
-              <div className="flex items-center space-x-2 min-w-0 flex-1">
-                <FileText size={16} className="text-[#D5CEC4] shrink-0" />
-                <span className="text-xs sm:text-sm font-mono text-[#ECE8E1] uppercase tracking-wider truncate block">
-                  {selectedPdf.title}
-                </span>
+            <div className="relative z-10 bg-[#1C1B18] border border-[#36332F] w-full max-w-5xl h-[92dvh] max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl">
+              {/* Header */}
+              <div className="px-4 sm:px-5 py-3 border-b border-[#36332F] flex items-start sm:items-center justify-between gap-3 bg-[#23221E] shrink-0">
+                <div className="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                  <FileText size={16} className="text-[#D5CEC4] shrink-0 mt-0.5 sm:mt-0" />
+                  <div className="min-w-0">
+                    <span className="block text-[9px] font-mono uppercase tracking-widest text-[#A29D93]">
+                      CERTIFICATE {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} • {selectedPdf.year}
+                    </span>
+                    <h3
+                      title={selectedPdf.title}
+                      className="text-xs sm:text-sm font-mono text-[#ECE8E1] uppercase tracking-wider leading-snug line-clamp-2"
+                    >
+                      {selectedPdf.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={selectedPdf.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 sm:px-3 py-1.5 border border-[#D8D0BF]/60 text-[#ECE8E1] text-[10px] sm:text-xs font-mono font-medium uppercase tracking-wider hover:bg-white/[0.08] transition-colors cursor-pointer"
+                  >
+                    <span className="sm:hidden">PDF ↗</span>
+                    <span className="hidden sm:inline">OPEN PDF</span>
+                  </a>
+                  <a
+                    href={selectedPdf.pdf}
+                    download
+                    className="px-2.5 sm:px-3 py-1.5 bg-[#ECE8E1] text-[#1C1B18] text-[10px] sm:text-xs font-mono font-medium uppercase tracking-wider hover:bg-white transition-colors cursor-pointer"
+                  >
+                    DOWNLOAD
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPdf(null)}
+                    className="p-1.5 text-[#A29D93] hover:text-[#ECE8E1] transition-colors cursor-pointer"
+                    aria-label="Close certificate viewer"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
               </div>
 
-              <div className="flex items-center space-x-3 shrink-0">
-                <a
-                  href={selectedPdf.pdf}
-                  download
-                  className="px-3 py-1.5 bg-[#ECE8E1] text-[#1C1B18] text-xs font-mono font-medium uppercase tracking-wider hover:bg-white transition-colors cursor-pointer"
-                >
-                  DOWNLOAD
-                </a>
+              {/* Certificate Image (full page, tidak kepotong) */}
+              <div className="flex-1 min-h-0 bg-[#0B0B09] flex items-center justify-center p-3 sm:p-5 overflow-hidden">
+                <img
+                  src={selectedPdf.image}
+                  alt={selectedPdf.title}
+                  width="1280"
+                  height="906"
+                  decoding="async"
+                  className="max-h-full max-w-full w-auto h-auto object-contain border border-[#36332F] shadow-2xl"
+                />
+              </div>
+
+              {/* Footer Navigation */}
+              <div className="px-4 sm:px-5 py-2.5 border-t border-[#36332F] bg-[#23221E] flex items-center justify-between gap-3 shrink-0 font-mono text-[10px] sm:text-xs uppercase tracking-wider">
                 <button
                   type="button"
-                  onClick={() => setSelectedPdf(null)}
-                  className="p-1.5 text-[#8C8880] hover:text-[#ECE8E1] transition-colors cursor-pointer"
-                  aria-label="Close PDF Viewer"
+                  onClick={handleModalPrev}
+                  className="text-[#ECE8E1] hover:text-white transition-colors cursor-pointer"
+                  aria-label="Previous certificate"
                 >
-                  <X size={18} />
+                  ← PREV
+                </button>
+                <button
+                  type="button"
+                  onClick={handleModalNext}
+                  className="text-[#ECE8E1] hover:text-white transition-colors cursor-pointer"
+                  aria-label="Next certificate"
+                >
+                  NEXT →
                 </button>
               </div>
             </div>
-
-            <div className="flex-1 w-full h-full bg-[#121210] relative">
-              <iframe
-                src={selectedPdf.pdf}
-                title={selectedPdf.title}
-                className="w-full h-full border-none"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
