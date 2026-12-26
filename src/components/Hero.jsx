@@ -163,11 +163,11 @@ export default function Hero({ onOpenResume, onExploreWork }) {
             Information Systems undergraduate based in Bekasi — focused on thoughtful, considered web development, relational database schemas, and digital experiences.
           </p>
 
-          <div className="hero-el flex flex-wrap items-center gap-3 pt-1">
+          <div className="hero-el flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
             <button
               type="button"
               onClick={onExploreWork}
-              className="group flex-1 sm:flex-none justify-center px-6 py-3 border border-[#A8C8FF] bg-[#A8C8FF] text-[#0B0B09] font-mono text-xs uppercase tracking-widest font-bold hover:bg-white hover:border-white transition-all inline-flex items-center space-x-2 cursor-pointer"
+              className="group h-11 w-full sm:w-auto justify-center px-6 border border-[#A8C8FF] bg-[#A8C8FF] text-[#0B0B09] font-mono text-xs uppercase tracking-widest font-bold hover:bg-white hover:border-white transition-all inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <span>EXPLORE WORK</span>
               <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -176,7 +176,7 @@ export default function Hero({ onOpenResume, onExploreWork }) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="group flex-1 sm:flex-none justify-center px-6 py-3 bg-[#23221E] border border-[#36332F] text-[#ECE8E1] font-mono text-xs uppercase tracking-widest hover:border-[#A8C8FF] hover:text-[#A8C8FF] transition-all font-semibold inline-flex items-center space-x-2 cursor-pointer"
+              className="group h-11 w-full sm:w-auto justify-center px-6 bg-[#23221E] border border-[#36332F] text-[#ECE8E1] font-mono text-xs uppercase tracking-widest hover:border-[#A8C8FF] hover:text-[#A8C8FF] transition-all font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
             >
               <FileText size={14} />
               <span>RESUME</span>
