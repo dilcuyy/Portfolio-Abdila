@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 
 export default function Education() {
-  const [activeStep, setActiveStep] = useState(1); // default ke universitas
+  const [activeStep, setActiveStep] = useState(2); // default ke universitas
   const detailRef = useRef(null);
 
   const handleSelectStep = (idx) => {
@@ -15,11 +15,31 @@ export default function Education() {
     }
   };
 
-  // Data disamakan dengan CV: hanya 2 jenjang pendidikan (SMA & Universitas)
+  // Data jenjang pendidikan: SMP, SMA & Universitas
   const journeySteps = [
     {
       id: 'step-01',
       stepNum: 1,
+      tabLabel: 'SMP',
+      short: 'SMPN 12 KOTA BEKASI',
+      shortRole: 'JUNIOR HIGH SCHOOL',
+      badge: 'LOWER SECONDARY EDUCATION',
+      title: 'SMP Negeri 12 Kota Bekasi',
+      role: 'Junior High School',
+      period: '2017 — 2020',
+      location: 'Bekasi, Jawa Barat',
+      status: 'GRADUATED',
+      stats: [
+        { label: 'LEVEL', value: 'Junior High School' },
+        { label: 'PERIOD', value: '2017 — 2020' },
+        { label: 'LOCATION', value: 'Bekasi, Jawa Barat' },
+        { label: 'STATUS', value: 'Graduated' },
+      ],
+      highlights: [],
+    },
+    {
+      id: 'step-02',
+      stepNum: 2,
       tabLabel: 'SMA',
       short: 'SMAN 8 KOTA BEKASI',
       shortRole: 'HIGH SCHOOL',
@@ -38,8 +58,8 @@ export default function Education() {
       highlights: [],
     },
     {
-      id: 'step-02',
-      stepNum: 2,
+      id: 'step-03',
+      stepNum: 3,
       tabLabel: 'UNIV',
       short: 'UNIV. BANI SALEH',
       shortRole: 'UNDERGRADUATE',
@@ -77,10 +97,10 @@ export default function Education() {
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-2 border-b border-[#36332F] w-full shrink-0">
         <span className="text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
-          03 — EDUCATION
+          04 — EDUCATION
         </span>
-        <span className="text-xs font-mono tracking-widest text-[#A29D93] uppercase hidden sm:inline">
-          SMAN 8 KOTA BEKASI • UNIV. BANI SALEH
+        <span className="text-xs font-mono tracking-widest text-[#A29D93] uppercase hidden sm:inline select-none">
+          {current.short}
         </span>
       </div>
 
@@ -93,7 +113,7 @@ export default function Education() {
         </div>
 
         {/* Waypoint Selector Controls */}
-        <div className="sm:col-span-5 flex items-center justify-end gap-2 font-mono">
+        <div className="sm:col-span-5 flex items-center justify-end gap-2 font-mono select-none relative z-10">
           <div className="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
             {journeySteps.map((step, idx) => (
               <button
@@ -102,7 +122,7 @@ export default function Education() {
                 onClick={() => handleSelectStep(idx)}
                 className={`flex-1 sm:flex-initial px-3 py-1.5 border transition-all cursor-pointer uppercase tracking-wider text-[11px] sm:text-xs text-center ${
                   activeStep === idx
-                    ? 'border-[#ECE8E1] bg-[#ECE8E1] text-[#1C1B18] font-bold'
+                    ? 'chip-active font-bold'
                     : 'border-[#36332F] bg-[#23221E] text-[#A29D93] hover:text-[#ECE8E1] hover:border-[#8C8880]'
                 }`}
               >
@@ -116,7 +136,7 @@ export default function Education() {
       {/* Main Stage: Vertical Journey Map + Right Dossier */}
       <div
         data-no-pan="true"
-        className="flex-1 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start content-center py-5 sm:py-7"
+        className="flex-1 w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start content-start py-5 sm:py-7"
       >
         {/* Left Column: vertical timeline */}
         <div data-reveal className="md:col-span-6 lg:col-span-7 flex flex-col gap-4 sm:gap-5">
@@ -134,7 +154,7 @@ export default function Education() {
                       <span
                         aria-hidden="true"
                         className={`absolute left-4 top-8 w-px transition-colors duration-300 ${
-                          segmentFilled ? 'bg-[#ECE8E1]' : 'bg-[#36332F]'
+                          segmentFilled ? 'line-active' : 'bg-[#36332F]'
                         }`}
                         style={{ height: 'calc(100% - 2rem)' }}
                       />
@@ -149,9 +169,7 @@ export default function Education() {
                       {/* Node */}
                       <span
                         className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold transition-all duration-300 ${
-                          isActive
-                            ? 'border-[#ECE8E1] bg-[#ECE8E1] text-[#1C1B18]'
-                            : 'border-[#8C8880] bg-[#1C1B18] text-[#A29D93] group-hover:border-[#ECE8E1] group-hover:text-[#ECE8E1]'
+                          isActive ? 'chip-active' : 'node-idle'
                         }`}
                       >
                         {step.stepNum}
@@ -192,7 +210,7 @@ export default function Education() {
         </div>
 
         {/* Right Column: waypoint detail */}
-        <div ref={detailRef} data-reveal style={{ '--reveal-delay': '120ms' }} className="md:col-span-6 lg:col-span-5 flex flex-col gap-4 sm:gap-5">
+        <div ref={detailRef} data-reveal style={{ '--reveal-delay': '120ms' }} className="md:col-span-6 lg:col-span-5 flex flex-col gap-4 sm:gap-5 md:min-h-[420px]">
           {/* Judul + role */}
           <div>
             <h3 className="font-serif-display text-2xl sm:text-3xl md:text-4xl text-[#ECE8E1] font-normal leading-none">

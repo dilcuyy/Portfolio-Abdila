@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Abdila Asy Syafiq</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --bg: #1c1b18;
+        --cream: #ece8e1;
+        --muted: #a29d93;
+        --line: #36332f;
+        --accent: #a8c8ff;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--cream);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 48px 0;
+      }
+      .code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--accent);
+        font-size: 13px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(56px, 12vw, 140px);
+        line-height: 0.86;
+        letter-spacing: -0.02em;
+        margin: 0 0 24px;
+        text-transform: uppercase;
+      }
+      p {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 52ch;
+        margin: 0 0 32px;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 22px;
+        background: var(--accent);
+        color: #0b0b09;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid var(--accent);
+        transition: background 0.2s ease, border-color 0.2s ease;
+      }
+      a.btn:hover { background: #ffffff; border-color: #ffffff; }
+      .bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <span>Abdila Asy Syafiq</span>
+      <span>Information Systems Portfolio</span>
+    </div>
+    <main>
+      <div class="code">✦ Error 404</div>
+      <h1>Lost in the<br />archives.</h1>
+      <p>
+        The page you are looking for doesn't exist or has been moved.
+        Let's get you back to the portfolio.
+      </p>
+      <a class="btn" href="/Portfolio-Abdila/">← Back to Portfolio</a>
+    </main>
+    <div class="bottom">
+      <span>© 2026 Abdila Asy Syafiq</span>
+      <span>Folio — Edition</span>
+    </div>
+  </body>
+</html>

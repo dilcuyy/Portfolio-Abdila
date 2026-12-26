@@ -9,6 +9,11 @@
     <meta name="description" content="Personal editorial portfolio of Abdila Asy Syafiq, Information Systems undergraduate at Universitas Bani Saleh." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1C1B18" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') || 'dark';
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="https://dilcuyy.github.io/Portfolio-Abdila/" />
 
     <!-- Preload asset utama -->

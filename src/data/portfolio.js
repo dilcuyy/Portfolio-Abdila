@@ -59,6 +59,62 @@ export const portfolioData = {
     image: asset("/images/skills-photo.jpg")
   },
 
+  stack: [
+    {
+      id: "stack-01",
+      title: "Languages & Markup",
+      items: ["HTML5", "CSS3", "JavaScript (ES6+)", "PHP", "SQL"]
+    },
+    {
+      id: "stack-02",
+      title: "Frameworks & Libraries",
+      items: ["React", "Vite", "Tailwind CSS", "CodeIgniter 4", "Bootstrap"]
+    },
+    {
+      id: "stack-03",
+      title: "Database & Tools",
+      items: ["MySQL", "XAMPP", "Git", "GitHub", "Figma"]
+    },
+    {
+      id: "stack-04",
+      title: "Mobile & Data",
+      items: ["Android", "Data Analysis", "System Analysis", "UI/UX Design"]
+    },
+    {
+      id: "stack-05",
+      title: "Soft Skills",
+      items: ["Communication", "Teamwork", "Problem Solving", "Time Management", "Adaptability", "Critical Thinking"]
+    }
+  ],
+
+  experience: [
+    {
+      id: "exp-01",
+      role: "IT Developer Intern",
+      company: "PT Fajar Mas Murni — Head Office, Bekasi",
+      shortCompany: "FMM",
+      period: "Sep 2026 — Dec 2026",
+      type: "Internship",
+      bullets: [
+        "Contributed to the development and improvement of company applications.",
+        "Reviewed and refined application workflows to make business processes more structured and efficient.",
+        "Supported application maintenance, troubleshooting, and enhancements based on operational needs."
+      ]
+    },
+    {
+      id: "exp-02",
+      role: "Head of Science & Technology Division (IPTEK)",
+      company: "HIMASIF — Universitas Bani Saleh",
+      shortCompany: "HIM",
+      period: "Feb 2026 — Present",
+      type: "Organization",
+      bullets: [
+        "Led the Science & Technology division of the Information Systems student association.",
+        "Coordinated academic, technology, and creativity programs for students."
+      ]
+    }
+  ],
+
   workExperience: [
     {
       id: "work-01",
@@ -165,6 +221,15 @@ export const portfolioData = {
       subtitle: "01 / DASHBOARD & SALES PREDICTION",
       description: "Comprehensive executive dashboard for sales analytics, historic revenue comparison (2022–2026), and automated fresh maggot production prediction algorithms.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Chart.js", "Tailwind CSS"],
+      year: "2025",
+      type: "Personal Project",
+      duration: "3 Weeks",
+      filter: "Dashboard",
+      highlights: [
+        "Executive dashboard for sales analytics & revenue comparison (2022–2026).",
+        "Automated fresh maggot production prediction algorithm.",
+        "Built with CodeIgniter 4, MySQL, Chart.js & Tailwind CSS."
+      ],
       image: asset("/images/projects/project-1.jpg")
     },
     {
@@ -174,6 +239,15 @@ export const portfolioData = {
       subtitle: "02 / DIGITAL LIBRARY SYSTEM",
       description: "Interactive digital library web platform tailored for elementary students and faculty, featuring categorized book collections, loan management, and search indexing.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Bootstrap", "UI Design"],
+      year: "2025",
+      type: "Academic Project",
+      duration: "2 Weeks",
+      filter: "Library",
+      highlights: [
+        "Interactive digital library platform for elementary students & faculty.",
+        "Categorized book collections, loan management & search indexing.",
+        "Built with CodeIgniter 4, MySQL, Bootstrap & custom UI design."
+      ],
       image: asset("/images/projects/project-2.jpg")
     },
     {
@@ -183,6 +257,15 @@ export const portfolioData = {
       subtitle: "03 / SCHOOL PORTAL & LIBRARY",
       description: "Integrated school portal landing page and digital library for SDIT Titian Ilmu Bekasi, combining institutional profile, academic vision, and book borrowing capabilities.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Tailwind CSS", "Figma"],
+      year: "2025",
+      type: "Academic Project",
+      duration: "2 Weeks",
+      filter: "Library",
+      highlights: [
+        "Integrated school portal & digital library for SDIT Titian Ilmu Bekasi.",
+        "Institutional profile, academic vision & book borrowing flow.",
+        "Built with CodeIgniter 4, MySQL, Tailwind CSS & Figma."
+      ],
       image: asset("/images/projects/project-3.jpg")
     },
     {
@@ -192,6 +275,15 @@ export const portfolioData = {
       subtitle: "04 / COFFEE SHOP PLATFORM",
       description: "Modern editorial e-commerce platform for ChronoBlend specialty coffee, featuring dynamic menu showcases, online ordering, and admin inventory management.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "JavaScript", "Figma"],
+      year: "2026",
+      type: "Personal Project",
+      duration: "3 Weeks",
+      filter: "E-Commerce",
+      highlights: [
+        "Editorial e-commerce platform for ChronoBlend specialty coffee.",
+        "Dynamic menu showcase, online ordering & admin inventory management.",
+        "Built with CodeIgniter 4, MySQL, JavaScript & Figma."
+      ],
       image: asset("/images/projects/project-4.jpg")
     },
     {
@@ -201,6 +293,15 @@ export const portfolioData = {
       subtitle: "05 / FLEET MANAGEMENT SYSTEM",
       description: "Fleet booking system and vehicle rental portal in Depok, equipped with keyless daily/monthly rental filtering, fleet availability tracking, and WhatsApp instant booking.",
       tech: ["CodeIgniter 4", "MySQL (XAMPP)", "Bootstrap", "JavaScript"],
+      year: "2026",
+      type: "Personal Project",
+      duration: "2 Weeks",
+      filter: "Rental",
+      highlights: [
+        "Fleet booking & vehicle rental portal in Depok.",
+        "Daily/monthly rental filtering & fleet availability tracking.",
+        "WhatsApp instant booking integration with Bootstrap & JavaScript."
+      ],
       image: asset("/images/projects/project-5.jpg")
     }
   ],

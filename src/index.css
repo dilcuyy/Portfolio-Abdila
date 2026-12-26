@@ -88,6 +88,263 @@ body::-webkit-scrollbar,
   border-color: #D5CEC4;
 }
 
+/* Marquee animation */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Light theme overrides */
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="light"] body {
+  background-color: #ECE8E1;
+  color: #1C1B18;
+}
+
+html[data-theme="light"] .contour-bg path {
+  stroke: #1C1B18;
+}
+
+/* CATATAN: semua override pakai [class~="..."] (token persis), BUKAN [class*="..."].
+   Tujuannya supaya class varian seperti hover:bg-[#23221E] / group-hover:text-[#ECE8E1]
+   tidak ikut ke-override permanen. Varian hover di-handle terpisah di bawah. */
+
+/* --- Surfaces --- */
+html[data-theme="light"] [class~="bg-[#0B0B09]"] {
+  background-color: #E4DFD5 !important;
+}
+html[data-theme="light"] [class*="bg-[#0B0B09]/"] {
+  background-color: rgba(236, 232, 225, 0.94) !important;
+}
+html[data-theme="light"] [class~="bg-[#1C1B18]"] {
+  background-color: #ECE8E1 !important;
+}
+html[data-theme="light"] [class*="bg-[#1C1B18]/"] {
+  background-color: rgba(236, 232, 225, 0.95) !important;
+}
+html[data-theme="light"] [class~="bg-[#23221E]"] {
+  background-color: #F7F3EB !important;
+}
+html[data-theme="light"] [class~="bg-[#2D2B26]"] {
+  background-color: #FFFFFF !important;
+}
+html[data-theme="light"] [class~="bg-[#121210]"],
+html[data-theme="light"] [class~="bg-[#121110]"],
+html[data-theme="light"] [class~="bg-[#12120F]"],
+html[data-theme="light"] [class~="bg-[#141311]"],
+html[data-theme="light"] [class~="bg-[#141411]"] {
+  background-color: #E2DCD1 !important;
+}
+html[data-theme="light"] [class~="bg-[#36332F]"] {
+  background-color: #CFC7BA !important;
+}
+html[data-theme="light"] [class*="bg-[#36332F]/"] {
+  background-color: rgba(207, 199, 186, 0.55) !important;
+}
+html[data-theme="light"] [class~="bg-[#2B2A26]"] {
+  background-color: #E4DFD5 !important;
+}
+html[data-theme="light"] [class~="bg-[#5A564F]"] {
+  background-color: #8E8578 !important;
+}
+html[data-theme="light"] [class~="bg-[#F4F1EA]"] {
+  background-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="bg-[#F2EEE5]"] {
+  background-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="bg-[#D8D0BF]"] {
+  background-color: #1C1B18 !important;
+  color: #ECE8E1 !important;
+}
+html[data-theme="light"] [class~="bg-[#D8D0BF]/10"] {
+  background-color: rgba(28, 27, 24, 0.08) !important;
+}
+html[data-theme="light"] [class~="bg-[#ECE8E1]"] {
+  background-color: #1C1B18 !important;
+  color: #ECE8E1 !important;
+}
+
+/* --- Text --- */
+html[data-theme="light"] [class~="text-[#F4F1EA]"],
+html[data-theme="light"] [class~="text-[#F2EEE5]"],
+html[data-theme="light"] [class~="text-[#ECE8E1]"] {
+  color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="text-[#D8D0BF]"],
+html[data-theme="light"] [class~="text-[#D5CEC4]"] {
+  color: #3A352E !important;
+}
+html[data-theme="light"] [class~="text-[#A29D93]"],
+html[data-theme="light"] [class~="text-[#A7A39A]"],
+html[data-theme="light"] [class~="text-[#8C8880]"],
+html[data-theme="light"] [class~="text-[#6A665E]"],
+html[data-theme="light"] [class~="text-[#63605A]"] {
+  color: #57514A !important;
+}
+html[data-theme="light"] [class~="text-[#A29D93]/40"] {
+  color: rgba(87, 81, 74, 0.6) !important;
+}
+html[data-theme="light"] [class~="text-[#A29D93]/60"] {
+  color: rgba(87, 81, 74, 0.65) !important;
+}
+html[data-theme="light"] [class~="text-[#38342E]"] {
+  color: #D5CCBE !important;
+}
+html[data-theme="light"] [class~="md:text-[#2D2A26]"] {
+  color: #D5CCBE !important;
+}
+html[data-theme="light"] [class~="text-[#A8C8FF]"] {
+  color: #1F5FD0 !important;
+}
+html[data-theme="light"] .dot-active,
+html[data-theme="light"] .progress-accent {
+  background-color: #1F5FD0 !important;
+}
+
+/* --- Borders / dividers --- */
+html[data-theme="light"] [class~="border-[#36332F]"],
+html[data-theme="light"] [class~="border-[#2B2A26]"],
+html[data-theme="light"] [class~="border-[#3A3733]"] {
+  border-color: #CFC7BA !important;
+}
+html[data-theme="light"] [class~="border-[#36332F]/60"] {
+  border-color: rgba(207, 199, 186, 0.6) !important;
+}
+html[data-theme="light"] [class~="border-[#D8D0BF]"] {
+  border-color: #CFC7BA !important;
+}
+html[data-theme="light"] [class~="border-[#D8D0BF]/50"],
+html[data-theme="light"] [class~="border-[#D8D0BF]/60"],
+html[data-theme="light"] [class~="border-[#D8D0BF]/80"] {
+  border-color: rgba(207, 199, 186, 0.75) !important;
+}
+html[data-theme="light"] [class~="border-[#A8C8FF]"] {
+  border-color: #1F5FD0 !important;
+}
+html[data-theme="light"] [class~="border-[#A8C8FF]/50"] {
+  border-color: rgba(31, 95, 208, 0.45) !important;
+}
+html[data-theme="light"] [class~="border-[#F2EEE5]"] {
+  border-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="border-[#F2EEE5]/40"] {
+  border-color: rgba(28, 27, 24, 0.4) !important;
+}
+html[data-theme="light"] [class~="border-[#8C8880]"] {
+  border-color: #A79D8E !important;
+}
+html[data-theme="light"] [class~="border-[#ECE8E1]"] {
+  border-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="divide-[#36332F]"] > :not(:last-child) {
+  border-color: #CFC7BA !important;
+}
+html[data-theme="light"] [class~="decoration-[#36332F]"] {
+  text-decoration-color: #CFC7BA !important;
+}
+
+/* --- Hover & group-hover variants (biar kontras di light mode) --- */
+html[data-theme="light"] [class~="hover:bg-[#23221E]"]:hover,
+html[data-theme="light"] [class~="hover:bg-[#2D2B26]"]:hover {
+  background-color: #F7F3EB !important;
+}
+html[data-theme="light"] [class~="hover:bg-[#2B2A26]/40"]:hover {
+  background-color: rgba(28, 27, 24, 0.06) !important;
+}
+html[data-theme="light"] [class~="hover:bg-[#F2EEE5]"]:hover {
+  background-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="hover:text-[#ECE8E1]"]:hover,
+html[data-theme="light"] [class~="hover:text-[#F2EEE5]"]:hover,
+html[data-theme="light"] [class~="hover:text-[#F4F1EA]"]:hover,
+html[data-theme="light"] [class~="hover:text-[#D8D0BF]"]:hover {
+  color: #1C1B18 !important;
+}
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#ECE8E1]"],
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#F2EEE5]"],
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#F4F1EA]"],
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#D8D0BF]"] {
+  color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="hover:border-[#ECE8E1]"]:hover,
+html[data-theme="light"] [class~="hover:border-[#D8D0BF]"]:hover,
+html[data-theme="light"] [class~="hover:border-[#D8D0BF]/50"]:hover,
+html[data-theme="light"] [class~="hover:border-[#D8D0BF]/60"]:hover {
+  border-color: #1C1B18 !important;
+}
+html[data-theme="light"] [class~="hover:border-[#8C8880]"]:hover,
+html[data-theme="light"] [class~="hover:border-[#A29D93]"]:hover {
+  border-color: #8C8880 !important;
+}
+html[data-theme="light"] [class~="hover:border-[#A8C8FF]"]:hover,
+html[data-theme="light"] [class~="hover:border-[#A8C8FF]/60"]:hover,
+html[data-theme="light"] [class~="hover:border-[#A8C8FF]/70"]:hover {
+  border-color: #1F5FD0 !important;
+}
+html[data-theme="light"] .group:hover [class~="group-hover:border-[#ECE8E1]"],
+html[data-theme="light"] .group:hover [class~="group-hover:border-[#D8D0BF]"] {
+  border-color: #1C1B18 !important;
+}
+html[data-theme="light"] .group:hover [class~="group-hover:border-[#A8C8FF]"],
+html[data-theme="light"] .group:hover [class~="group-hover:border-[#A8C8FF]/80"] {
+  border-color: #1F5FD0 !important;
+}
+html[data-theme="light"] .group:hover [class~="group-hover:text-[#A8C8FF]"] {
+  color: #1F5FD0 !important;
+}
+
+/* --- Education waypoint states (light-mode aware) --- */
+.chip-active {
+  background-color: #ECE8E1;
+  border-color: #ECE8E1;
+  color: #1C1B18;
+}
+.line-active {
+  background-color: #ECE8E1;
+}
+.node-idle {
+  background-color: #1C1B18;
+  border-color: #8C8880;
+  color: #A29D93;
+}
+.node-idle:hover {
+  border-color: #ECE8E1;
+  color: #ECE8E1;
+}
+html[data-theme="light"] .chip-active {
+  background-color: #1C1B18;
+  border-color: #1C1B18;
+  color: #ECE8E1;
+}
+html[data-theme="light"] .line-active {
+  background-color: #1C1B18;
+}
+html[data-theme="light"] .node-idle {
+  background-color: #F7F3EB;
+  border-color: #8C8880;
+  color: #6B655C;
+}
+html[data-theme="light"] .node-idle:hover {
+  border-color: #1C1B18;
+  color: #1C1B18;
+}
+
 /* Scroll reveal (elemen dengan data-reveal) */
 [data-reveal] {
   opacity: 0;

@@ -87,6 +87,27 @@ export default function About() {
           </p>
         </div>
 
+        {/* Stat cards */}
+        <div className="about-el grid grid-cols-3 gap-2.5 sm:gap-3 pt-3 sm:pt-4 shrink-0">
+          {[
+            { value: '3.62', label: 'GPA' },
+            { value: 'S1', label: 'INFORMATION SYSTEMS' },
+            { value: 'BKS', label: 'BEKASI, ID' },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="border border-[#36332F] bg-[#23221E] px-2 py-3 sm:py-4 text-center shadow-[3px_3px_0_rgba(168,200,255,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#A8C8FF]/60"
+            >
+              <div className="font-serif-display text-2xl sm:text-3xl text-[#ECE8E1] leading-none">
+                {stat.value}
+              </div>
+              <div className="mt-1.5 font-mono text-[8px] sm:text-[9px] uppercase tracking-widest text-[#A29D93]">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Bottom 2-Column Explanation Paragraphs */}
         <div className="about-el grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-4 border-t border-[#36332F] font-sans text-xs text-[#A29D93] leading-relaxed shrink-0">
           <p>

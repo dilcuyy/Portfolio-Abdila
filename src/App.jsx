@@ -6,8 +6,11 @@ import VerticalScroll from './components/VerticalScroll';
 import Hero from './components/Hero';
 import About from './components/About';
 import Education from './components/Education';
+import Experience from './components/Experience';
 import Certificates from './components/Certificates';
+import Stack from './components/Stack';
 import Gallery from './components/Gallery';
+import Marquee from './components/Marquee';
 import Contact from './components/Contact';
 import ResumeModal from './components/ResumeModal';
 import { initScrollReveal } from './lib/reveal';
@@ -100,9 +103,12 @@ export default function App() {
             onExploreWork={() => handleSelectSection('projects')}
           />
           <About />
+          <Experience />
           <Education />
           <Certificates />
+          <Stack />
           <Gallery onFocusChange={setIsProjectFocused} />
+          <Marquee />
           <Contact onScrollToTop={() => handleSelectSection('home')} />
         </VerticalScroll>
 

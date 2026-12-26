@@ -203,7 +203,7 @@ export default function Certificates() {
       {/* Top Header Eyebrow */}
       <div className="flex justify-between items-center pb-1.5 border-b border-[#36332F] w-full shrink-0">
         <span className="text-[10px] sm:text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
-          04 — CERTIFICATES &amp; CREDENTIALS
+          05 — CERTIFICATES &amp; CREDENTIALS
         </span>
       </div>
 

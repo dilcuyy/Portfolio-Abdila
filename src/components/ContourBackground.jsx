@@ -81,7 +81,7 @@ export default function ContourBackground({
     <svg
       aria-hidden="true"
       focusable="false"
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      className={`contour-bg pointer-events-none absolute inset-0 h-full w-full ${className}`}
       viewBox={`${index * W} 0 ${W} ${H}`}
       preserveAspectRatio="none"
       fill="none"

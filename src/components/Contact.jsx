@@ -13,7 +13,7 @@ export default function Contact({ onScrollToTop }) {
       {/* Top Header Eyebrow (Identical padding & border-b as previous sections) */}
       <div className="flex justify-between items-center pb-3 border-b border-[#36332F] w-full">
         <span className="text-xs font-mono tracking-widest text-[#D5CEC4] uppercase">
-          06 — GET IN TOUCH
+          08 — GET IN TOUCH
         </span>
         <button
           type="button"
